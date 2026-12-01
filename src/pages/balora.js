@@ -19,12 +19,14 @@ export default function Balora() {
       overview="I couldn't find an app that connected two worlds: tracking what I eat and tracking my progress at the gym. So I built my own, gave it a personality and designed it for my needs first, pretty sure I'm not the only one who needs this. I designed the interface and I'm building it myself, and every idea gets tested on my own phone first."
       role="Designer & developer"
       responsibilities="Product - UI design - iOS development"
+      website="https://getbalora.app"
       sections={[
         {
           heading: "Food",
           paragraphs: [
             "Logging food is boring, so the app has to give you something back right away. Each day gets a score out of 100, and right under it, one thing to fix. Not ten warnings, just the next move: fiber is what would help you most right now, you're 21 g short.",
             "Every meal gets its own score too, plus a short AI review that says what's good about it and what's missing. Usually it's something small, like adding a piece of fruit.",
+            "Coffee counts too: a caffeine counter keeps track of the day's total.",
           ],
           screens: [
             { src: today, alt: "Today screen with the daily score and macros" },
@@ -51,6 +53,7 @@ export default function Balora() {
           paragraphs: [
             "This is where food and training meet. How far I am from my goal weight and, at this pace, when I'll get there. How the week went in calories and score.",
             "And instead of another chart, a summary that reads like a friend catching you up: you broke 10 records this week, including bench press.",
+            "The newest piece is Real Spend. Calorie targets usually come from a formula, and formulas guess. Balora compares the meals I log with what the scale says, works out how much I actually burn, and recalculates the plan as it goes. The more I use it, the closer the plan gets to reality.",
           ],
           screens: [
             { src: trends, alt: "Trends screen with weight goal progress" },
@@ -62,7 +65,7 @@ export default function Balora() {
         {
           heading: "What's next",
           paragraphs: [
-            "Balora is in active development and the list keeps growing. Next up: a caffeine counter, monthly reviews, and a nutrition plan that adapts as I go.",
+            "Balora is in active development and the list keeps growing. Next up: monthly reviews, and whatever my own training asks for after that.",
           ],
         },
       ]}

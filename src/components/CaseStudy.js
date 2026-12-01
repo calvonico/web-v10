@@ -14,6 +14,7 @@ export default function CaseStudy({
   overview,
   role,
   responsibilities,
+  website,
   sections = [],
   backTo = "/work",
   backLabel = "Work",
@@ -98,6 +99,23 @@ export default function CaseStudy({
                                 </dt>
                                 <dd className="mt-1 text-gray-600 dark:text-white">
                                   {responsibilities}
+                                </dd>
+                              </>
+                            )}
+                            {website && (
+                              <>
+                                <dt className="font-semibold mt-5 text-gray-900 dark:text-white">
+                                  Website
+                                </dt>
+                                <dd className="mt-1">
+                                  <a
+                                    href={website}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-medium text-teal-700 hover:text-teal-600 dark:text-teal-300 dark:hover:text-teal-200"
+                                  >
+                                    {website.replace(/^https?:\/\//, "")} &rarr;
+                                  </a>
                                 </dd>
                               </>
                             )}
