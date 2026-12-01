@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import baloraIcon from "../img/apps/balora.png";
+import pitstopIcon from "../img/apps/pitstop.png";
+import kairoIcon from "../img/apps/kairo.png";
 
 function BoltIcon(props) {
   return (
@@ -25,10 +28,10 @@ const apps = [
     name: "Balora",
     version: "1.3",
     url: "/work/balora",
-    color: "from-teal-400 to-emerald-500",
+    icon: baloraIcon,
   },
-  { name: "Pitstop", color: "from-amber-400 to-orange-500" },
-  { name: "Kairo", color: "from-violet-400 to-indigo-500" },
+  { name: "Pitstop", icon: pitstopIcon },
+  { name: "Kairo", icon: kairoIcon },
 ];
 
 function BuildingPill() {
@@ -48,11 +51,11 @@ function BuildingPill() {
 function AppRow({ app }) {
   return (
     <>
-      <span
-        className={`flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br ${app.color} text-base font-bold text-white shadow-md shadow-zinc-800/5`}
-      >
-        {app.name[0]}
-      </span>
+      <img
+        src={app.icon}
+        alt=""
+        className="h-10 w-10 flex-none rounded-[0.6rem] shadow-md shadow-zinc-800/10"
+      />
       <span className="flex-auto">
         <span className="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
           {app.name}
