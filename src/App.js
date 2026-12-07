@@ -25,6 +25,7 @@ const Wally = lazy(() => import("./pages/wally"));
 const Balora = lazy(() => import("./pages/balora"));
 const Ingram = lazy(() => import("./pages/ingram"));
 const Podcast = lazy(() => import("./pages/Podcast"));
+const Pitstop = lazy(() => import("./pages/pitstop"));
 
 export default function App() {
   const location = useLocation();
@@ -47,6 +48,8 @@ export default function App() {
               <Route path="/work/balora" element={<Balora />} />
               <Route path="/work/ingram" element={<Ingram />} />
               <Route path="/podcast" element={<Podcast />} />
+              <Route path="/pitstop/privacy" element={<Pitstop page="privacy" />} />
+              <Route path="/pitstop/support" element={<Pitstop page="support" />} />
             </Routes>
           </AnimatePresence>
         </Suspense>
