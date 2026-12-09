@@ -28,9 +28,15 @@ const apps = [
     name: "Balora",
     version: "1.3",
     url: "/work/balora",
+    appStore: "https://apps.apple.com/app/id6824035277",
     icon: baloraIcon,
   },
-  { name: "Pitstop", icon: pitstopIcon },
+  {
+    name: "Pitstop",
+    version: "1.0",
+    appStore: "https://apps.apple.com/app/id6844060204",
+    icon: pitstopIcon,
+  },
   { name: "Kairo", icon: kairoIcon },
 ];
 
@@ -48,24 +54,41 @@ function BuildingPill() {
   );
 }
 
+const linkClass =
+  "text-teal-700 hover:text-teal-600 dark:text-teal-300 dark:hover:text-teal-200";
+
 function AppRow({ app }) {
   return (
-    <>
+    <li className="flex items-center gap-4">
       <img
         src={app.icon}
         alt=""
         className="h-10 w-10 flex-none rounded-[0.6rem] shadow-md shadow-zinc-800/10"
       />
-      <span className="flex-auto">
-        <span className="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+      <div className="flex-auto">
+        <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
           {app.name}
-        </span>
-        {app.url && (
-          <span className="block text-xs text-teal-700 group-hover:text-teal-600 dark:text-teal-300 dark:group-hover:text-teal-200">
-            See the case study &rarr;
-          </span>
+        </p>
+        {(app.url || app.appStore) && (
+          <p className="flex gap-3 text-xs">
+            {app.url && (
+              <Link to={app.url} className={linkClass}>
+                Case study &rarr;
+              </Link>
+            )}
+            {app.appStore && (
+              <a
+                href={app.appStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                App Store &#8599;
+              </a>
+            )}
+          </p>
         )}
-      </span>
+      </div>
       {app.version ? (
         <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
           v{app.version}
@@ -73,7 +96,7 @@ function AppRow({ app }) {
       ) : (
         <BuildingPill />
       )}
-    </>
+    </li>
   );
 }
 
@@ -90,17 +113,7 @@ export default function Apps() {
 
       <ul className="mt-6 space-y-4">
         {apps.map((app) => (
-          <li key={app.name}>
-            {app.url ? (
-              <Link to={app.url} className="group flex items-center gap-4">
-                <AppRow app={app} />
-              </Link>
-            ) : (
-              <div className="flex items-center gap-4">
-                <AppRow app={app} />
-              </div>
-            )}
-          </li>
+          <AppRow key={app.name} app={app} />
         ))}
       </ul>
     </div>

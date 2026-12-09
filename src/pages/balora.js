@@ -20,6 +20,7 @@ export default function Balora() {
       role="Designer & developer"
       responsibilities="Product - UI design - iOS development"
       website="https://getbalora.app"
+      appStore="https://apps.apple.com/app/id6824035277"
       sections={[
         {
           heading: "Food",

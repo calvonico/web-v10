@@ -15,6 +15,7 @@ export default function CaseStudy({
   role,
   responsibilities,
   website,
+  appStore,
   sections = [],
   backTo = "/work",
   backLabel = "Work",
@@ -115,6 +116,23 @@ export default function CaseStudy({
                                     className="font-medium text-teal-700 hover:text-teal-600 dark:text-teal-300 dark:hover:text-teal-200"
                                   >
                                     {website.replace(/^https?:\/\//, "")} &rarr;
+                                  </a>
+                                </dd>
+                              </>
+                            )}
+                            {appStore && (
+                              <>
+                                <dt className="font-semibold mt-5 text-gray-900 dark:text-white">
+                                  Download
+                                </dt>
+                                <dd className="mt-1">
+                                  <a
+                                    href={appStore}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-medium text-teal-700 hover:text-teal-600 dark:text-teal-300 dark:hover:text-teal-200"
+                                  >
+                                    App Store &#8599;
                                   </a>
                                 </dd>
                               </>
