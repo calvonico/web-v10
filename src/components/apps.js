@@ -34,6 +34,7 @@ const apps = [
   {
     name: "Pitstop",
     version: "1.0",
+    url: "/work/pitstop",
     appStore: "https://apps.apple.com/app/id6844060204",
     icon: pitstopIcon,
   },

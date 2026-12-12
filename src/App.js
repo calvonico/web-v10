@@ -26,6 +26,7 @@ const Balora = lazy(() => import("./pages/balora"));
 const Ingram = lazy(() => import("./pages/ingram"));
 const Podcast = lazy(() => import("./pages/Podcast"));
 const Pitstop = lazy(() => import("./pages/pitstop"));
+const PitstopCaseStudy = lazy(() => import("./pages/pitstopCaseStudy"));
 
 export default function App() {
   const location = useLocation();
@@ -46,6 +47,7 @@ export default function App() {
               <Route path="/work/cashi" element={<Cashi />} />
               <Route path="/work/wally" element={<Wally />} />
               <Route path="/work/balora" element={<Balora />} />
+              <Route path="/work/pitstop" element={<PitstopCaseStudy />} />
               <Route path="/work/ingram" element={<Ingram />} />
               <Route path="/podcast" element={<Podcast />} />
               <Route path="/pitstop/privacy" element={<Pitstop page="privacy" />} />

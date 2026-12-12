@@ -1,4 +1,5 @@
 import imgBalora from "../img/work/balora-thumb.jpg";
+import imgPitstop from "../img/work/pitstop-thumb.jpg";
 import imgWally from "../img/work/wally-thumb.jpg";
 import imgTeengo from "../img/work/teengo-500x500.png";
 import imgDonation from "../img/work/donapp-500x500.png";
@@ -20,6 +21,15 @@ export const projects = [
     url: "/work/balora",
     size: "large",
     featured: 1,
+  },
+  {
+    name: "Pitstop",
+    client: "Pitstop",
+    description: "Car and motorcycle maintenance app for iPhone, designed and developed end to end",
+    discipline: "UX/UI",
+    image: imgPitstop,
+    url: "/work/pitstop",
+    size: "wide",
   },
   {
     name: "Wallet App",
