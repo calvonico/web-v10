@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import baloraIcon from "../img/apps/balora.png";
 import pitstopIcon from "../img/apps/pitstop.png";
-import kairoIcon from "../img/apps/kairo.png";
+import horeaIcon from "../img/apps/horea.png";
 
 function BoltIcon(props) {
   return (
@@ -38,7 +38,7 @@ const apps = [
     appStore: "https://apps.apple.com/app/id6844060204",
     icon: pitstopIcon,
   },
-  { name: "Kairo", icon: kairoIcon },
+  { name: "Horea", icon: horeaIcon },
 ];
 
 function BuildingPill() {

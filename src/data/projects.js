@@ -1,5 +1,6 @@
 import imgBalora from "../img/work/balora-thumb.jpg";
 import imgPitstop from "../img/work/pitstop-thumb.jpg";
+import imgPitstopFeatured from "../img/work/pitstop-featured.jpg";
 import imgWally from "../img/work/wally-thumb.jpg";
 import imgTeengo from "../img/work/teengo-500x500.png";
 import imgDonation from "../img/work/donapp-500x500.png";
@@ -10,7 +11,8 @@ import imgDespegar from "../img/work/despegar-500x500.png";
 // "large" -> 2x2, "wide" -> 2x1, "small" -> 1x1 (default when omitted).
 // Projects without an `image` yet render an initials placeholder instead
 // (see the `color` field) until real artwork is added.
-// `featured` is the position (1 = large tile) in the Home "Selected Work" box.
+// `featured` is the position (1 = large tile) in the Home "Selected Work" box;
+// `featuredImage` replaces `image` there when the square tile needs its own art.
 export const projects = [
   {
     name: "Balora",
@@ -28,8 +30,10 @@ export const projects = [
     description: "Car and motorcycle maintenance app for iPhone, designed and developed end to end",
     discipline: "UX/UI",
     image: imgPitstop,
+    featuredImage: imgPitstopFeatured,
     url: "/work/pitstop",
     size: "wide",
+    featured: 2,
   },
   {
     name: "Wallet App",
@@ -67,7 +71,6 @@ export const projects = [
     image: imgDespegar,
     url: "/work/despegar",
     size: "small",
-    featured: 2,
   },
   {
     name: "Grupo Axo",

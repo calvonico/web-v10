@@ -91,9 +91,9 @@ function ProjectLabel({ project, eyebrowOnMobile }) {
 function ProjectImage({ project }) {
   return (
     <>
-      {project.image ? (
+      {project.featuredImage || project.image ? (
         <img
-          src={project.image}
+          src={project.featuredImage || project.image}
           alt={project.name}
           className="absolute inset-0 h-full w-full object-cover object-[center_75%] transition-transform duration-500 ease-out group-hover:scale-105"
         />
