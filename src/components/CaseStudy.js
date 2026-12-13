@@ -45,7 +45,7 @@ export default function CaseStudy({
             {backLabel}
           </Link>
           <div className="cuadro-bio dark:bg-slate-950">
-            <div className="px-4 py-2 sm:px-6 sm:py-12 lg:px-8">
+            <div className="py-2 sm:px-6 sm:py-12 lg:px-8">
               <motion.div
                 initial={{ y: 50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -164,7 +164,7 @@ export default function CaseStudy({
                         </div>
                       )}
                       {section.screens?.length > 0 && (
-                        <figure className="-mx-10 mt-12 bg-neutral-100 px-6 py-10 dark:bg-slate-900 sm:mx-0 sm:rounded-2xl sm:px-10">
+                        <figure className="-mx-6 mt-12 bg-neutral-100 px-6 py-10 dark:bg-slate-900 sm:mx-0 sm:rounded-2xl sm:px-10">
                           <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto sm:justify-center sm:gap-6 sm:overflow-visible">
                             {section.screens.map((img, j) => (
                               <img
