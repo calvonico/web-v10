@@ -45,7 +45,7 @@ export default function CaseStudy({
             {backLabel}
           </Link>
           <div className="cuadro-bio dark:bg-slate-950">
-            <div className="px-6 py-6 sm:py-12 lg:px-8">
+            <div className="py-2 sm:px-6 sm:py-12 lg:px-8">
               <motion.div
                 initial={{ y: 50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}

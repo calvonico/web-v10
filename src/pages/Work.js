@@ -115,7 +115,7 @@ export default function Work() {
                         </span>
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 from-10% via-black/60 via-45% to-transparent to-80%" />
                     <div className="absolute inset-x-0 bottom-0 p-5">
                       <span className="text-xs uppercase tracking-wide text-white/60">
                         {project.discipline}
