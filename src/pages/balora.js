@@ -23,6 +23,45 @@ export default function Balora() {
       appStore="https://apps.apple.com/app/id6824035277"
       sections={[
         {
+          heading: "How it started",
+          paragraphs: [
+            "I'd been trying to build a nutrition app for a long time. Then I got serious about my health: I needed to lose weight, so I started training, joined Deka in Spain and began to compete. That's over a year of paying attention to what I eat and tracking every exercise and how much I lift.",
+            "The problem was that every app did one thing. Some were for nutrition, others for training. So I thought: why not build my own, one that puts both in the same place and makes the tracking easier?",
+          ],
+        },
+        {
+          heading: "The problem",
+          paragraphs: [
+            "I barely found apps that did both. Each one specializes in a single topic, and I needed both to cross the data and see how I was improving, nutritionally and physically.",
+          ],
+        },
+        {
+          heading: "Decisions",
+          items: [
+            {
+              title: "A score instead of a log",
+              text: "I didn't want another calorie counter. A daily score out of 100 lets you see at a glance how you're eating today, and how the week is going.",
+            },
+            {
+              title: "Log after, not during",
+              text: "I do functional training and weights with a personal trainer, so my phone isn't in my hand. No timers, no rest counters: I write everything down after class.",
+            },
+            {
+              title: "An app you don't live in",
+              text: "Log when you finish eating, or take a photo and log it later. Then check the trends to see how your day and your week are going.",
+            },
+          ],
+        },
+        {
+          heading: "A day with Balora",
+          steps: [
+            { label: "Log a meal", text: "When you finish eating, or later from a photo.", src: mealDetail, alt: "Meal detail" },
+            { label: "See your score", text: "One number for the day, and what to fix next.", src: today, alt: "Today screen with the daily score" },
+            { label: "Log your workout", text: "After class, with last time's numbers in sight.", src: workout, alt: "Workout detail" },
+            { label: "Check the trends", text: "Weight, week and records in one place.", src: trends, alt: "Trends screen" },
+          ],
+        },
+        {
           heading: "Food",
           paragraphs: [
             "Logging food is boring, so the app has to give you something back right away. Each day gets a score out of 100, and right under it, one thing to fix. Not ten warnings, just the next move: fiber is what would help you most right now, you're 21 g short.",
@@ -64,9 +103,10 @@ export default function Balora() {
           framed: true,
         },
         {
-          heading: "What's next",
+          heading: "Still iterating",
           paragraphs: [
-            "Balora is in active development and the list keeps growing. Next up: monthly reviews, and whatever my own training asks for after that.",
+            "It never works the first time. The more I use it, the more friction I find in the menus and in where things are placed, so Balora keeps changing. The latest version added achievements, because some of it should just be fun.",
+            "I use it every day. I like how it's made and how it works for me, I like seeing myself lift more weight in every exercise, and I log my weight and the percentage of progress toward my goal. Next up: monthly reviews, and whatever my own training asks for after that.",
           ],
         },
       ]}

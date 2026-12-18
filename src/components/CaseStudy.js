@@ -7,6 +7,9 @@ import { motion } from "framer-motion";
 // screens: { src, alt }[], framed, caption }. `screens` renders phone
 // screenshots side by side on a soft band (scrollable on mobile); set
 // `framed` when the images already include the device frame.
+// Optional: `items: { title, text }[]` renders short titled blocks (e.g.
+// decisions) and `steps: { label, text, src, alt }[]` renders a numbered flow
+// of framed screens joined by arrows.
 export default function CaseStudy({
   title,
   subtitle,
@@ -162,6 +165,66 @@ export default function CaseStudy({
                             </p>
                           ))}
                         </div>
+                      )}
+                      {section.items?.length > 0 && (
+                        <div className="mt-8 grid max-w-2xl gap-6">
+                          {section.items.map((item, j) => (
+                            <div
+                              key={j}
+                              className="border-l-2 border-teal-600/60 pl-5 dark:border-teal-400/60"
+                            >
+                              <h3 className="text-base font-semibold text-gray-900 dark:text-white">
+                                {item.title}
+                              </h3>
+                              <p className="mt-1">{item.text}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {section.steps?.length > 0 && (
+                        <figure className="-mx-6 mt-12 bg-neutral-100 px-6 py-10 dark:bg-slate-900 sm:mx-0 sm:rounded-2xl sm:px-8">
+                          <ol className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 sm:gap-x-0">
+                            {section.steps.map((step, j) => (
+                              <li
+                                key={j}
+                                className="relative flex flex-col items-center text-center sm:px-3"
+                              >
+                                <span className="mb-3 flex h-6 w-6 items-center justify-center rounded-full bg-teal-700 text-xs font-semibold text-white">
+                                  {j + 1}
+                                </span>
+                                <img
+                                  className="h-auto w-full max-w-[160px] drop-shadow-xl"
+                                  src={step.src}
+                                  alt={step.alt || ""}
+                                  loading="lazy"
+                                  decoding="async"
+                                />
+                                <p className="mt-4 text-sm font-semibold text-gray-900 dark:text-white">
+                                  {step.label}
+                                </p>
+                                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                                  {step.text}
+                                </p>
+                                {j < section.steps.length - 1 && (
+                                  <svg
+                                    aria-hidden="true"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    className="absolute -right-2 top-[30%] hidden h-5 w-5 text-slate-400 sm:block"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      d="M5 12h14m-6-6l6 6-6 6"
+                                    />
+                                  </svg>
+                                )}
+                              </li>
+                            ))}
+                          </ol>
+                        </figure>
                       )}
                       {section.screens?.length > 0 && (
                         <figure className="-mx-6 mt-12 bg-neutral-100 px-6 py-10 dark:bg-slate-900 sm:mx-0 sm:rounded-2xl sm:px-10">
