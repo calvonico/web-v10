@@ -21,6 +21,45 @@ export default function PitstopCaseStudy() {
       appStore="https://apps.apple.com/app/id6844060204"
       sections={[
         {
+          heading: "How it started",
+          paragraphs: [
+            "I'd always had the same problem with my cars: the details that come in the manual, I never remember them. I'd write them down in a notes app, on scraps of paper, in a notebook. Recently something went wrong with my car and I needed to know which coolant it takes and which oil the manufacturer recommends. I kept asking an AI so I wouldn't forget.",
+            "Over those same weeks I had an oil and filter change, a cabin filter and new tyres. That's when it clicked: I wanted a really simple app to write down each service, remind me when the next one is due, track what I spend on each thing, and log every fill-up.",
+          ],
+        },
+        {
+          heading: "The problem",
+          paragraphs: [
+            "Everything about my car was scattered: manual details, receipts, dates, litres, costs. I wanted it all in one place, and I wanted it to tell me things, not just store them. I didn't try other apps first. I was already excited to build mine, so I jumped straight in.",
+          ],
+        },
+        {
+          heading: "Decisions",
+          items: [
+            {
+              title: "A road, not a list",
+              text: "I'm a designer, so I didn't want it to be one more app for taking notes. The plan is a road where your car drives along and runs into each service as it gets closer.",
+            },
+            {
+              title: "Small on purpose",
+              text: "It does one specific thing and does it well. You can add your plate, styled for where you live, as a fun detail. Mostly you use it at the pump, and every couple of weeks to update the kilometres.",
+            },
+            {
+              title: "Free to use, one payment to unlock more",
+              text: "There are no running costs, so there's no subscription. You can use it just to log things at no cost, and a single payment adds extras that are really useful.",
+            },
+          ],
+        },
+        {
+          heading: "A trip with Pitstop",
+          steps: [
+            { label: "Add your car", text: "Name, kilometres and, if you like, the plate.", src: garage, alt: "Garage with a car and a motorcycle" },
+            { label: "Update the odometer", text: "Every couple of weeks, or at each fill-up.", src: vehicle, alt: "Vehicle screen with the odometer" },
+            { label: "See what's coming", text: "The plan warns you by distance or by time.", src: plan, alt: "Maintenance plan drawn as a road" },
+            { label: "Log what you did", text: "Services and fill-ups, with their cost.", src: history, alt: "Service history" },
+          ],
+        },
+        {
           heading: "The road ahead",
           paragraphs: [
             "Most maintenance apps make you set every reminder by hand. Pitstop starts from a plan instead: oil, filters, brakes, tyres, inspection and insurance, each with an interval in distance and in time. A vehicle bought new starts up to date, so there's nothing to fill in on day one.",
@@ -55,9 +94,11 @@ export default function PitstopCaseStudy() {
           ],
         },
         {
-          heading: "What's next",
+          heading: "What surprised me",
           paragraphs: [
-            "Pitstop 1.0 is out on the App Store. Electric cars and hybrids have already arrived as an update, and French, German, Italian and Portuguese come with the next build. After that: everyday expenses like parking and tolls, importing from other apps, a quicker setup for cars that already have some history, and a home screen widget.",
+            "A lot of people downloaded it, and fast. I think it's because it's so simple: it does one specific thing and does it well.",
+            "They also told me what to add. PDF export and electric cars both came from that feedback, and both arrived in later updates. Electric cars and hybrids are already in, and French, German, Italian and Portuguese come with the next build.",
+            "I use it at very specific moments, when I fill up and every couple of weeks to log the kilometres. It's not an app you're constantly opening, which is why it's free with a single payment. Next up: everyday expenses like parking and tolls, importing from other apps, a quicker setup for cars that already have some history, and a home screen widget.",
           ],
         },
       ]}
