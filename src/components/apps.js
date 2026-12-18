@@ -26,14 +26,14 @@ function BoltIcon(props) {
 const apps = [
   {
     name: "Balora",
-    version: "1.3",
+    version: "1.3.1",
     url: "/work/balora",
     appStore: "https://apps.apple.com/app/id6824035277",
     icon: baloraIcon,
   },
   {
     name: "Pitstop",
-    version: "1.0",
+    version: "1.1",
     url: "/work/pitstop",
     appStore: "https://apps.apple.com/app/id6844060204",
     icon: pitstopIcon,
