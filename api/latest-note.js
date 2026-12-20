@@ -31,6 +31,6 @@ export default async function handler(req, res) {
     page.properties.Description?.rich_text?.[0]?.plain_text || "";
   const slug = page.properties.Slug?.rich_text?.[0]?.plain_text || "";
 
-  res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate");
+  res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=3600");
   res.status(200).json({ title, description, slug });
 }
