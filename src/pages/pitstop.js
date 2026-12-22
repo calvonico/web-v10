@@ -267,14 +267,15 @@ function Shell({ lang, setLang, title, children }) {
             >
               <div lang={lang} className="mx-auto max-w-2xl text-base leading-7 text-gray-700 dark:text-zinc-200">
                 <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
+                  {/* A plain link: the landing is its own page, outside the React app. */}
+                  <a href={lang === "es" ? "/pitstop/es" : "/pitstop?lang=en"} className="flex items-center gap-3">
                     <img
                       src={pitstopIcon}
                       alt=""
                       className="h-11 w-11 rounded-[0.7rem] shadow-md shadow-zinc-800/10"
                     />
                     <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Pitstop</span>
-                  </div>
+                  </a>
                   <LangSwitch lang={lang} setLang={setLang} />
                 </div>
                 <h1 className="mt-8 text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
