@@ -120,6 +120,21 @@ export default function Lab() {
           v1
         </span>
       </a>
+
+      <a
+        href="/vuelta-rapida"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group mt-2 flex items-center justify-between rounded-xl bg-zinc-50 px-3 py-2 transition-colors hover:bg-zinc-100 dark:bg-slate-800 dark:hover:bg-slate-700"
+      >
+        <span className="text-sm font-medium text-zinc-700 transition-colors group-hover:text-teal-600 dark:text-zinc-300 dark:group-hover:text-teal-400">
+          Vuelta Rápida
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-teal-500"></span>
+          v1
+        </span>
+      </a>
     </div>
   );
 }

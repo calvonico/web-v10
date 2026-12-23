@@ -5,7 +5,7 @@
   "source": "src/index.html",
   "scripts": {
     "start": "parcel",
-    "build": "parcel build && node pitstop-landing/build.mjs && node cannae/build.mjs"
+    "build": "parcel build && node pitstop-landing/build.mjs && node cannae/build.mjs && node vuelta-rapida/build.mjs"
   },
   "keywords": [],
   "author": "",

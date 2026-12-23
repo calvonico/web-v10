@@ -1,0 +1,48 @@
+// Spanish → English for page.html. Every entry must be found, so a change in
+// the Spanish text that has no translation breaks the build.
+export default [
+  ['<html lang="es">', '<html lang="en">'],
+  ['href="/vuelta-rapida?lang=en" hreflang="en" lang="en">English', 'href="/vuelta-rapida/es" hreflang="es" lang="es">Español'],
+  ["Carreras vistas desde arriba, en una temporada de 3 Grandes Premios", "Top-down racing over a season of 3 Grands Prix"],
+  ["Gira el móvil para ver la pista más grande.", "Turn your phone for a bigger view of the track."],
+  ['"Pista de carrera"', '"Race track"'],
+  ['"Izquierda"', '"Left"'], ['"Derecha"', '"Right"'], ['"Pedir parada en boxes"', '"Ask for a pit stop"'], ['"Cambiar el próximo neumático"', '"Change the next tyre"'], ['aria-label="Pausa"', 'aria-label="Pause"'], ['"Freno"', '"Brake"'], ['"Acelerar"', '"Accelerate"'],
+  [">BOX</button>", ">PIT</button>"], [">NEU</button>", ">TYRE</button>"], [">FRE</button>", ">BRK</button>"], [">ACE</button>", ">GAS</button>"],
+  // help
+  ["Cómo se juega", "How to play"],
+  ["<b>Manejo</b><kbd>↑</kbd> acelera, <kbd>↓</kbd> frena, <kbd>←</kbd> <kbd>→</kbd> giran. También <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. <kbd>Esc</kbd> pausa.", "<b>Driving</b><kbd>↑</kbd> accelerates, <kbd>↓</kbd> brakes, <kbd>←</kbd> <kbd>→</kbd> steer. <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> work too. <kbd>Esc</kbd> pauses."],
+  ["<b>Manejo</b>El coche acelera solo. Gira con ◀ ▶ y frena con FRE antes de las curvas.", "<b>Driving</b>The car accelerates by itself. Steer with ◀ ▶ and brake with BRK before the corners."],
+  ["<b>Boxes</b><kbd>B</kbd> pide parar en esta vuelta. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> eligen neumático blando, medio o duro. El coche entra solo antes de la meta.", "<b>Pit stops</b><kbd>B</kbd> asks to stop on this lap. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> choose soft, medium or hard tyres. The car drives itself in before the finish line."],
+  ["<b>Boxes</b>BOX pide parar en esta vuelta. NEU elige el próximo neumático. El coche entra solo antes de la meta.", "<b>Pit stops</b>PIT asks to stop on this lap. TYRE chooses the next set. The car drives itself in before the finish line."],
+  ["<b>Neumáticos</b>El blando agarra más, pero dura unas 3 vueltas. Si derrapas o pisas la hierba, se gastan más rápido.", "<b>Tyres</b>Softs grip better but last about 3 laps. Sliding or running on the grass wears them out faster."],
+  ["<b>Temporada</b>Puntúan los seis primeros. Con los premios mejoras motor, chasis y boxes en el taller.", "<b>Season</b>The top six score points. Spend your prize money on engine, chassis and pit crew in the workshop."],
+  ["Hecho por ", "Made by "],
+  // data
+  ["n:'Blando'", "n:'Soft'"], ["n:'Medio'", "n:'Medium'"], ["n:'Duro'", "n:'Hard'"],
+  ["Rápido y fluido. Recta larga y una ese al fondo.", "Fast and flowing. A long straight and an S-bend at the far end."],
+  ["Técnico, con horquillas. Frena pronto.", "Technical, with hairpins. Brake early."],
+  ["Mixto. Curvas rápidas y una chicana lenta.", "Mixed. Fast corners and a slow chicane."],
+  ["n:'Fácil'", "n:'Easy'"], ["n:'Difícil'", "n:'Hard'"],
+  ["'Tú'", "'You'"],
+  // race
+  ["¡CAMBIO DE NEUMÁTICOS!", "TYRE CHANGE!"], ["'VUELTA RÁPIDA '", "'FASTEST LAP '"], ["¡GANASTE!", "YOU WIN!"], ["'META · P'", "'FINISH · P'"], ["ÚLTIMA VUELTA", "LAST LAP"], ["¡SALIDA!", "GO!"],
+  ["'VUELTA '", "'LAP '"], ["'MEJOR '", "'BEST '"], ["'DELANTE +'", "'AHEAD +'"], ["'DETRÁS -'", "'BEHIND -'"], ["'EN BOXES '", "'PIT STOP '"], ["'BOX ▸ '", "'PIT ▸ '"], ["'BOX · '", "'PIT · '"], ["TERMINANDO CARRERA", "FINISHING RACE"],
+  // screens
+  ["Acelera solo: ${autoGas?'sí':'no'}", "Auto throttle: ${autoGas?'on':'off'}"], ["Sonido: ${muted?'no':'sí'}", "Sound: ${muted?'off':'on'}"],
+  ["Elige escudería, cuida los neumáticos, acierta con la parada en boxes y gana el campeonato.", "Pick a team, look after your tyres, time your pit stop and win the championship."],
+  ["Nueva temporada", "New season"], ["Continuar · GP", "Continue · GP"],
+  ["Las escuderías, los pilotos y los circuitos son inventados.", "Teams, drivers and circuits are all made up."],
+  ["Elige tu escudería", "Pick your team"], ["Motor ${bars", "Engine ${bars"], ["Chasis ${bars", "Chassis ${bars"], ["Boxes ${bars", "Pit crew ${bars"],
+  ["Tu nombre", "Your name"], ["Nombre del piloto", "Driver name"], ["Dificultad", "Difficulty"], ["Tu compañero de equipo: ", "Your teammate: "], ["Firmar contrato", "Sign contract"], [">Volver<", ">Back<"],
+  ["'Máx'", "'Max'"], ["${LAPS} vueltas.", "${LAPS} laps."], ["Neumáticos de salida", "Starting tyres"],
+  ["Blando: más rápido, una parada casi obligada. Duro: aguanta toda la carrera.", "Soft: faster, but you will almost certainly have to stop. Hard: lasts the whole race."],
+  ["<h3>Taller · ", "<h3>Workshop · "], ["'Motor')", "'Engine')"], ["'Chasis')", "'Chassis')"], ["'Boxes')", "'Pit crew')"],
+  ["Campeonato de pilotos", "Drivers’ championship"], ["'Piloto'", "'Driver'"], ["'Equipo'", "'Team'"], ["'Tiempo'", "'Time'"], ["'Paradas'", "'Stops'"],
+  ["A la pista", "To the track"], [">Menú<", ">Menu<"], ["¡Victoria!", "Victory!"], ["'Has llegado P'", "'You finished P'"],
+  ["+' v'", "+' lap'"],
+  ["Vuelta rápida: ${", "Fastest lap: ${"], ["Tu equipo cobra <b>$${won}k</b> de premio.", "Your team earns <b>$${won}k</b> in prize money."],
+  ["'Ver campeonato'", "'See the championship'"], ["'Ir al taller'", "'Go to the workshop'"],
+  ["¡Has ganado el mundial!", "You are the world champion!"], ["'Campeón: '", "'Champion: '"], ["Has terminado ${me}.º en el campeonato de pilotos.", "You finished P${me} in the drivers’ championship."],
+  ["<h3>Pilotos</h3>", "<h3>Drivers</h3>"], ["<h3>Constructores</h3>", "<h3>Constructors</h3>"],
+  ["<h2>Pausa</h2>", "<h2>Paused</h2>"], [">Seguir<", ">Resume<"], ["Reiniciar carrera", "Restart race"], ["Abandonar", "Quit race"],
+];
