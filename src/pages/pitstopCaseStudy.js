@@ -97,7 +97,7 @@ export default function PitstopCaseStudy() {
           heading: "What surprised me",
           paragraphs: [
             "A lot of people downloaded it, and fast. I think it's because it's so simple: it does one specific thing and does it well.",
-            "They also told me what to add. PDF export and electric cars both came from that feedback, and both arrived in later updates. Electric cars and hybrids are already in, and French, German, Italian and Portuguese come with the next build.",
+            "They also told me what to add. PDF export and electric cars both came from that feedback, and both arrived in later updates. Electric cars and hybrids are already in, and since version 1.1 the app is also available in French, German, Italian and Portuguese.",
             "I use it at very specific moments, when I fill up and every couple of weeks to log the kilometres. It's not an app you're constantly opening, which is why it's free with a single payment. Next up: everyday expenses like parking and tolls, importing from other apps, a quicker setup for cars that already have some history, and a home screen widget.",
           ],
         },
