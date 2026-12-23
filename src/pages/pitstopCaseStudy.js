@@ -90,7 +90,7 @@ export default function PitstopCaseStudy() {
           heading: "Yours, not mine",
           paragraphs: [
             "Pitstop has no accounts, no analytics and no servers. The data stays on the phone, with an optional private backup in your own iCloud.",
-            "No servers also means no running costs, so there's no subscription either. Pitstop is free for one vehicle, and a single Pro purchase unlocks the rest: unlimited vehicles, the sale report, invoices and the cost summary. The backup stays free, because losing your history shouldn't be a paid problem.",
+            "No servers also means no running costs, so there's no subscription either. Pitstop is free for one vehicle, and a single Pro purchase unlocks the rest: unlimited vehicles, the sale report, invoices, documents and everything you spend. The backup stays free, because losing your history shouldn't be a paid problem.",
           ],
         },
         {
@@ -98,7 +98,7 @@ export default function PitstopCaseStudy() {
           paragraphs: [
             "A lot of people downloaded it, and fast. I think it's because it's so simple: it does one specific thing and does it well.",
             "They also told me what to add. PDF export and electric cars both came from that feedback, and both arrived in later updates. Electric cars and hybrids are already in, and since version 1.1 the app is also available in French, German, Italian and Portuguese.",
-            "I use it at very specific moments, when I fill up and every couple of weeks to log the kilometres. It's not an app you're constantly opening, which is why it's free with a single payment. Next up: everyday expenses like parking and tolls, importing from other apps, a quicker setup for cars that already have some history, and a home screen widget.",
+            "I use it at very specific moments, when I fill up and every couple of weeks to log the kilometres. It's not an app you're constantly opening, which is why it's free with a single payment. Next up: a home screen widget and importing from other apps.",
           ],
         },
       ]}

@@ -19,7 +19,7 @@ const privacy = {
       {
         heading: "Lo que guardas en la app",
         paragraphs: [
-          "Los vehículos, servicios, repostajes, lecturas de kilometraje, gastos, notas, fotos y facturas que añades se guardan solo en tu dispositivo. No se envían a ningún servidor mío.",
+          "Los vehículos, servicios, repostajes, lecturas de kilometraje, gastos, notas, fotos, facturas y documentos que añades se guardan solo en tu dispositivo. No se envían a ningún servidor mío.",
         ],
       },
       {
@@ -32,7 +32,7 @@ const privacy = {
       {
         heading: "Cámara, fotos y archivos",
         paragraphs: [
-          "Pitstop solo accede a la cámara, a tus fotos o a tus archivos cuando eliges añadir una foto del vehículo o una factura. Se guarda una copia dentro de la app; nada se sube a internet.",
+          "Pitstop solo accede a la cámara, a tus fotos o a tus archivos cuando eliges añadir una foto del vehículo, una factura o un documento. Se guarda una copia dentro de la app; nada se sube a internet.",
         ],
       },
       {
@@ -89,7 +89,7 @@ const privacy = {
       {
         heading: "What you keep in the app",
         paragraphs: [
-          "The vehicles, services, fill-ups, odometer readings, costs, notes, photos and invoices you add are stored only on your device. They're never sent to a server of mine.",
+          "The vehicles, services, fill-ups, odometer readings, costs, notes, photos, invoices and documents you add are stored only on your device. They're never sent to a server of mine.",
         ],
       },
       {
@@ -102,7 +102,7 @@ const privacy = {
       {
         heading: "Camera, photos and files",
         paragraphs: [
-          "Pitstop only accesses the camera, your photos or your files when you choose to add a vehicle photo or an invoice. A copy is kept inside the app; nothing is uploaded.",
+          "Pitstop only accesses the camera, your photos or your files when you choose to add a vehicle photo, an invoice or a document. A copy is kept inside the app; nothing is uploaded.",
         ],
       },
       {
