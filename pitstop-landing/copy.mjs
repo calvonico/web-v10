@@ -11,7 +11,7 @@ export const languages = {
     title: "Pitstop: car maintenance log and reminders for iPhone",
     description:
       "Know what your car needs and when. Pitstop keeps your maintenance plan, reminds you before each service and saves the full history. Free, with no account or subscription.",
-    headline: "Every service, right on time.",
+    headline: "Car maintenance, right on time.",
     intro:
       "Pitstop looks after your car or motorcycle’s maintenance: it tells you what’s next, reminds you before it’s due and keeps the full history.",
     cta: "Download on the App Store",
@@ -73,7 +73,7 @@ export const languages = {
     title: "Pitstop: mantenimiento del auto y avisos en tu iPhone",
     description:
       "Sabe qué necesita tu auto y cuándo. Pitstop lleva el plan de mantenimiento, te avisa antes de cada servicio y guarda todo el historial. Gratis, sin cuenta ni suscripción.",
-    headline: "Cada servicio, a tiempo.",
+    headline: "El mantenimiento de tu auto, a tiempo.",
     intro:
       "Pitstop lleva el mantenimiento de tu auto o tu moto: te dice qué toca, te avisa antes de que venza y guarda todo el historial.",
     cta: "Descargar en la App Store",
@@ -259,7 +259,7 @@ export const languages = {
     title: "Pitstop: manutenzione auto e promemoria su iPhone",
     description:
       "Scopri di cosa ha bisogno la tua auto e quando. Pitstop tiene il piano di manutenzione, ti avvisa prima di ogni intervento e conserva tutto lo storico. Gratis, senza account né abbonamento.",
-    headline: "Ogni intervento, al momento giusto.",
+    headline: "La manutenzione dell’auto, al momento giusto.",
     intro:
       "Pitstop segue la manutenzione della tua auto o della tua moto: ti dice cosa viene dopo, ti avvisa prima della scadenza e conserva tutto lo storico.",
     cta: "Scarica dall’App Store",
@@ -321,7 +321,7 @@ export const languages = {
     title: "Pitstop: manutenção do carro e lembretes no iPhone",
     description:
       "Saiba do que seu carro precisa e quando. O Pitstop cuida do plano de manutenção, avisa antes de cada serviço e guarda todo o histórico. Grátis, sem conta nem assinatura.",
-    headline: "Cada serviço, na hora certa.",
+    headline: "A manutenção do carro, na\u00a0hora\u00a0certa.",
     intro:
       "O Pitstop cuida da manutenção do seu carro ou da sua moto: mostra o que vem a seguir, avisa antes de vencer e guarda todo o histórico.",
     cta: "Baixar na App Store",
