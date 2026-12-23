@@ -46,5 +46,5 @@ for (const p of pages) {
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, "index.html"), p.html.replace("<!--head-->", () => head));
 }
-for (const file of ["share-en.jpg", "share-es.jpg", "favicon.ico"]) copyFileSync(join(here, file), join(dist, file));
+for (const file of ["share-en.jpg", "share-es.jpg", "favicon.ico", "swords-1.mp3", "swords-2.mp3", "shouts.mp3", "drum.mp3"]) copyFileSync(join(here, file), join(dist, file));
 console.log("Battle of Cannae: 2 languages");

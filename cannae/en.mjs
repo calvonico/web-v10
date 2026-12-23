@@ -27,7 +27,7 @@ export default [
   ["Polibio, <i>Historias</i>, libro III, 106-118", "Polybius, <i>Histories</i>, book 3, 106–118"],
   [", y <a", ", and <a"],
   ["Tito Livio, <i>Historia de Roma</i>, libro XXII, 36-52", "Livy, <i>History of Rome</i>, book 22, 36–52"],
-  ["La fecha es la tradicional. El recorrido y el ritmo de cada unidad, y el sonido, son una reconstrucción a partir de esos textos.", "The date is the traditional one. The path and pace of each unit, and the sound, are a reconstruction from those texts."],
+  ["La fecha es la tradicional. El recorrido y el ritmo de cada unidad, y el sonido, son una reconstrucción a partir de esos textos. Efectos de sonido creados con ElevenLabs.", "The date is the traditional one. The path and pace of each unit, and the sound, are a reconstruction from those texts. Sound effects made with ElevenLabs."],
   ["Hecho por ", "Made by "],
   // map labels
   ["'Paulo'", "'Paullus'"], ["'Legiones'", "'Legions'"], ["'Varrón'", "'Varro'"], ["'Asdrúbal'", "'Hasdrubal'"], ["'Númidas'", "'Numidians'"], ["'Africanos'", "'Africans'"], ["'Galos e hispanos'", "'Gauls and Spaniards'"],
