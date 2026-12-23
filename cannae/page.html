@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batalla de Cannas</title>
+<!--head-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--wheat:#e6c25f;--ink:#251a12;--rome:#b01e2d;--cart:#1d3f8f;--white:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wheat);color:var(--ink);font:18px/1.45 "Alegreya Sans","Gill Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.05}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#top{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+#map{position:relative;overflow:hidden;height:min(calc(100vh - 92px),768px,calc((100vw - 340px)*.93))}
+canvas{display:block;width:100%;height:100%;cursor:zoom-in;touch-action:manipulation}
+#map.near canvas{cursor:zoom-out}
+#side{background:var(--ink);color:var(--white);padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:46px}
+#side>p:first-of-type{opacity:.8}
+#side{position:relative}.lang{position:absolute;right:26px;top:36px;color:inherit;font-size:16px;text-underline-offset:3px;padding:8px 0}
+#side h2{font-size:29px;margin-top:14px}
+#side button{background:var(--white);color:var(--ink);border-radius:4px;min-height:48px;padding:8px 16px;font-weight:700;text-align:left;width:100%}
+#side button:hover{background:var(--wheat)}
+#act{display:grid;gap:9px;margin-top:6px}
+#tx{transition:opacity .25s}.run #tx{opacity:0;visibility:hidden}
+.key label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.key input{width:20px;height:20px;accent-color:var(--rome);margin:0}
+#side .key{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;font-size:16px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+#bar{grid-column:1/-1;background:var(--white);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 18px}
+#play{background:var(--rome);color:#fff;font-weight:700;border-radius:4px;min-height:48px;width:112px}
+#rate{min-height:48px;padding:0 12px;font-weight:700;border:2px solid var(--ink);border-radius:4px}
+#t{width:100%;accent-color:var(--rome);height:26px;margin:0;display:block}
+#ph{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#ph button{font-size:15px;min-height:44px;padding:2px 4px;border-radius:4px;line-height:1.1}
+#ph button:hover{background:#f1e4bd}#ph [aria-current=true]{background:var(--ink);color:var(--white)}
+#end{padding:clamp(32px,5vw,64px) max(5vw,16px);max-width:1240px;margin:auto}
+#end a{color:inherit;text-underline-offset:3px}
+#end h2{font-size:40px;max-width:17em}
+.loss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin:28px 0 40px}
+.loss h3{font-size:22px;margin-bottom:10px}
+.loss div div{background:var(--c);color:#fff;font-weight:900;font-size:24px;padding:7px 10px;margin:4px 0 0;white-space:nowrap;min-height:48px}
+.loss small{font-size:16px}.loss p{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;margin-top:4px}.loss i{background:var(--cart);height:48px;flex:none}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.three h3{font-size:23px;margin-bottom:6px}
+@media(max-width:860px){#top{grid-template-columns:minmax(0,1fr);min-height:0}#map{height:auto;aspect-ratio:1000/800}#side{order:3;padding:20px 18px;min-height:330px}h1{font-size:38px}#bar{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 12px;gap:10px}#play{width:96px}#ph button{font-size:0;min-height:30px;background:#eadfbd}#ph [aria-current=true]{background:var(--ink)}.three,.loss{grid-template-columns:minmax(0,1fr);gap:24px}#side .key{margin-top:8px}}
+</style>
+</head>
+<body>
+<div id="top">
+<div id="map"><canvas id="cv" role="img" aria-label="Mapa animado de la batalla de Cannas. Toca para acercar."></canvas></div>
+<div id="side"><h1>Cannas</h1><a class="lang" href="/cannae?lang=en" hreflang="en" lang="en">English</a><p>Sur de Italia, 2 de agosto del 216 a. C. Cada figura son 100 hombres.</p>
+<div aria-live="polite"><h2 id="tt"></h2><p id="tx" style="margin-top:8px"></p></div><div id="act"></div>
+<div class="key"><span><i style="background:#cf3040"></i>Roma</span><span><i style="background:#4b7fe0"></i>Cartago</span><label><input type="checkbox" id="snd">Sonido</label><label><input type="checkbox" id="flow">Ver sin pausas</label></div></div>
+<div id="bar"><button id="play">Empezar</button><div><input id="t" type="range" min="0" max="74" step="0.05" value="0" aria-label="Momento de la batalla"><div id="ph"></div></div><button id="rate" aria-label="Velocidad">1×</button></div>
+</div>
+<section id="end">
+<h2>Un ejército más pequeño rodeó al más grande</h2>
+<div class="loss" id="loss"></div>
+<div class="three">
+<div><h3>Por qué funcionó</h3><p>El centro de Aníbal cedió sin romperse. Cuanto más avanzaban los romanos, más se apretaban, y los de adentro ya no podían usar las armas. La caballería cerró la salida.</p></div>
+<div><h3>Qué pasó después</h3><p>Paulo murió luchando. Varrón escapó con entre 50 y 70 jinetes. Aun así Roma no se rindió: volvió a desgastar a Aníbal poco a poco, y lo derrotó catorce años después en Zama, en el norte de África.</p></div>
+<div><h3>Qué no se sabe con certeza</h3><p>Polibio y Tito Livio dan bajas muy distintas, y algunos historiadores creen que las dos son exageradas. La animación sigue las de Livio. También se discuten el tamaño del ejército romano, el lugar exacto respecto del río y si Aníbal planeó que su centro cediera.</p></div>
+</div>
+<p style="margin-top:36px;max-width:46em">Fuentes: <a href="https://www.gutenberg.org/ebooks/44125">Polibio, <i>Historias</i>, libro III, 106-118</a>, y <a href="https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_22">Tito Livio, <i>Historia de Roma</i>, libro XXII, 36-52</a>. La fecha es la tradicional. El recorrido y el ritmo de cada unidad, y el sonido, son una reconstrucción a partir de esos textos.</p>
+<p style="margin-top:20px">Hecho por <a href="/">Nico Calvo</a></p>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),W=1000,H=800,END=74,ASK=23;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const kf=(k,t)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],sm((t-k[i-1][0])/(k[i][0]-k[i-1][0])));return k[k.length-1][1]};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* ---- Movimiento: cada posición es función pura del tiempo, así se puede ir y volver ---- */
+const MX=510,DEAD=455,A0=31,A1=57;
+const g=T=>Math.sqrt(1-cl((T-A0)/(A1-A0))*DEAD/704);
+const yC=(u,T)=>kf([[0,565],[10,530]],T)-kf([[0,85],[11,85],[19,5],[28,-100]],T)*(1-u*u);
+const rome=(u,v,T)=>{const hw=kf([[0,220],[12,220],[27,198],[42,176]],T),dr=kf([[0,11.5],[27,10.5],[42,9]],T);
+ const f=Math.min(kf([[0,330],[10,432],[24,640]],T),yC(u,T)-14);return[MX+u*hw,f-(1-v)/2*15*dr]};
+const block=(path,ox,oy)=>T=>[kf(path[0],T)+ox,kf(path[1],T)+oy];
+const M=[];const add=o=>{o.j=[(rnd()-.5)*5,(rnd()-.5)*5];o.p=rnd()*6.28;o.die=o.die||99;M.push(o);return o};
+/* infantería romana: 44 × 16 */
+const ri=[];for(let r=0;r<16;r++)for(let i=0;i<44;i++){const u=(i/43)*2-1,v=1-r/7.5;ri.push(add({k:'R',u,v,rho:Math.max(Math.abs(u),Math.abs(v))+rnd()*.16,at:T=>rome(u,v,T),
+ hot:T=>T<A0-1?(v>.8&&kf([[0,330],[10,432],[24,640]],T)>=yC(u,T)-16):Math.max(Math.abs(u),Math.abs(v))>g(T)-.14,dir:T=>T>30&&Math.abs(u)>Math.abs(v)?Math.sign(u):0}))}
+ri.sort((a,b)=>b.rho-a.rho).forEach((m,i)=>{if(i<DEAD)m.die=A0+(A1-A0)*i/DEAD});
+/* galos e hispanos: 40 × 6 en media luna */
+const ce=[];for(let r=0;r<6;r++)for(let i=0;i<40;i++){const u=(i/39)*2-1;ce.push(add({k:(i/5|0)%2?'G':'I',r,at:T=>{const q=g(T),b=rome(u*q,q,T),y=yC(u,T);return T<A0?[MX+u*kf([[0,222],[12,222],[27,200]],T),y+r*11]:[b[0],b[1]+14+r*11]},hot:T=>T>10&&r<1&&(T>18||Math.abs(u)<cl((T-9)/8)),dir:()=>0}))}
+ce.filter(m=>m.r<3).sort(()=>rnd()-.5).slice(0,60).forEach((m,i)=>m.die=12+i*.6);
+/* africanos: dos columnas que giran hacia dentro */
+[-1,1].forEach(s=>{for(let i=0;i<80;i++){const a=i%8,b=i/8|0,q=i%5,w=(i/5|0)/7.5-1,z=rnd()*2.5;const m=add({k:'A',at:T=>{const o=[MX+s*(258+a*11),kf([[0,600],[10,565]],T)+b*11],G=g(T),e=rome(s*G,w*G,T),k=sm((T-26-z)/6);return[mix(o[0],e[0]+s*(15+q*11),k),mix(o[1],e[1],k)]},hot:T=>T>33&&q<1,dir:T=>T>27?-s:0});if(i%11===5)m.die=36+i/5}});
+/* caballería */
+const cav=(k,n,cols,path,sp,swirl,deaths,d0,d1)=>{const l=[];for(let i=0;i<n;i++){const ox=(i%cols-(cols-1)/2)*sp,oy=((i/cols|0)-(n/cols-1)/2)*18,ph=rnd()*6.28,b=block(path,ox,oy);
+ l.push(add({k,cav:1,i,at:T=>{const p=b(T),s=swirl?sm((T-swirl[0])/2)*(1-sm((T-swirl[1])/2)):0;return[p[0]+s*26*Math.cos(ph+T*1.1),p[1]+s*24*Math.sin(ph+T*1.1)]},hot:()=>0,dir:()=>0}))}
+ l.slice().sort(()=>rnd()-.5).slice(0,deaths).forEach((m,i)=>m.die=mix(d0,d1,i/deaths));return l};
+cav('r',24,6,[[[0,190],[14,185],[22,120]],[[0,360],[8,425],[13,410],[21,-120]]],15,[8,13],17,9,17);
+cav('r',40,8,[[[0,830],[27,835],[36,1120]],[[0,350],[9,425],[26,410],[36,10]]],15,[9,26],10,12,33);
+cav('n',40,8,[[[0,835],[27,835],[38,960]],[[0,515],[9,472],[27,455],[38,130]]],16,[9,27],2,14,20);
+const has=cav('h',60,10,[[[0,185],[16,185],[21,300],[28,700],[34,560]],[[0,515],[8,470],[13,420],[18,200],[23,110],[29,130],[34,120]]],14,[8,14],3,9,13);
+has.forEach((m,i)=>{const o=m.at,u=(i%30)/14.5-1,r=i/30|0;m.at=T=>{const a=o(T),G=g(T),e=rome(u*G,-G,T),k=sm((T-31-r)/5);return[mix(a[0],e[0],k),mix(a[1],e[1]-20-r*19,k)]};m.hot=T=>T>37&&!r});
+/* final: unos 20.000 rompen el cerco (Livio), el resto queda preso y los vencedores se apartan */
+const OUT=58,CEN=[MX,520];
+ri.filter(m=>m.die>=99).forEach((m,i)=>{const o=m.at;if(i%5<4){const z=OUT+rnd()*5,tx=MX+(rnd()-.62)*900,ty=-60-rnd()*80;m.at=T=>{const a=o(Math.min(T,OUT));if(T<z)return a;const k=(T-z)/9,e=k*k*(1.6-.6*k);return[mix(a[0],tx,e),mix(a[1],ty,e)]};m.run=1}else m.at=T=>{const a=o(Math.min(T,OUT)),k=sm((T-OUT-2)/6);return[mix(a[0],MX+(a[0]-MX)*.45,k),mix(a[1],600+(a[1]-600)*.35,k)]}});
+M.filter(m=>!'Rrn'.includes(m.k)).forEach(m=>{const o=m.at,z=OUT+rnd()*2,q=m.k==='h'?110:50,rx=(rnd()-.5)*q,ry=(rnd()-.5)*q;m.at=T=>{const a=o(Math.min(T,OUT+4)),k=sm((T-z)/7),dx=a[0]-CEN[0],dy=a[1]-CEN[1],d=Math.hypot(dx,dy)||1,w=(m.k==='h'?80:85)*k;return[a[0]+dx/d*w*(m.k==='h'?2.2:1)+rx*k,a[1]+dy/d*w+ry*k]}});
+const pos=(m,T)=>{const t=Math.min(T,m.die),p=m.at(t);return[p[0]+m.j[0],p[1]+m.j[1]]};
+M.forEach(m=>{if(m.die<99)m.grave=pos(m,m.die)});
+/* la mitad cae en medio del bloque, tapada por los que siguen en pie, para que el campo no quede hueco */
+ri.forEach((m,i)=>{if(m.die>=99)return;if(rnd()<.6)m.grave=rome((rnd()*2-1)*.95,(rnd()*2-1)*.95,54);m.grave=[m.grave[0]+(rnd()-.5)*46,m.grave[1]+(rnd()-.5)*40]});
+
+/* ---- Figuras, dibujadas una vez a buena resolución ---- */
+const spr=(w,h,f)=>{const s=document.createElement('canvas');s.width=w*5;s.height=h*5;const x=s.getContext('2d');x.scale(5,5);x.lineJoin=x.lineCap='round';f(x);return s};
+const el=(x,a,b,rx,ry,f,ro=0)=>{x.beginPath();x.ellipse(a,b,rx,ry,ro,0,7);x.fillStyle=f;x.fill()};
+const ln=(x,f,w,...p)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.strokeStyle=f;x.lineWidth=w;x.stroke()};
+const INK='#251a12';
+const foot=o=>spr(20,24,x=>{el(x,11,21.5,6.5,2,'rgba(60,35,10,.32)');ln(x,INK,2.1,[8.5,16],[8,21]);ln(x,INK,2.1,[11,16],[12,21]);
+ x.fillStyle=o.body;x.beginPath();x.moveTo(6.5,10);x.lineTo(13,10);x.lineTo(13.6,17.5);x.lineTo(6,17.5);x.fill();
+ ln(x,'#6d4a26',1,[15.5,1.5],[15.5,19]);ln(x,'#f7f3e4',1.3,[15.5,1],[15.5,3.6]);
+ el(x,9.8,7.2,2.9,3.1,o.skin);x.fillStyle=o.helm;x.beginPath();x.arc(9.8,6.6,3.3,Math.PI,0);x.fill();if(o.crest)ln(x,o.crest,1.7,[9.8,3.2],[9.8,.9]);if(o.hair)ln(x,o.hair,1.8,[7,6],[6.8,9.5]);
+ x.lineWidth=.9;x.strokeStyle=INK;x.fillStyle=o.shield;x.beginPath();if(o.form==='box')x.roundRect(8,9.3,6.6,9.6,1.6);else if(o.form==='round')x.arc(11.2,13.5,4.1,0,7);else x.ellipse(11.2,13.8,3.1,5.3,0,0,7);x.fill();x.stroke();el(x,11.2,13.8,1.2,1.2,o.boss)});
+const horse=o=>spr(30,28,x=>{el(x,15,25.5,10,2.2,'rgba(60,35,10,.32)');[[9,24.5],[11.5,25.5],[19,25.5],[22,24.5]].forEach(q=>ln(x,o.leg,1.8,[q[0]+(q[0]<15?1:-1),18],q));
+ el(x,15,16.5,8,4.1,o.horse);ln(x,o.horse,4,[20.5,15],[24,9.5]);ln(x,o.horse,3,[24,9.5],[27.3,11.5]);ln(x,o.leg,1.5,[21,11.5],[23.3,7.6]);ln(x,o.leg,1.7,[7.5,15],[4.5,20]);
+ x.fillStyle=o.body;x.beginPath();x.moveTo(11.5,7.5);x.lineTo(17,7.5);x.lineTo(17,16);x.lineTo(11.5,16);x.fill();
+ el(x,14.3,5.3,2.6,2.8,o.skin);if(o.helm){x.fillStyle=o.helm;x.beginPath();x.arc(14.3,4.8,2.9,Math.PI,0);x.fill()}
+ ln(x,'#6d4a26',1,[8,13],[26,3.5]);x.lineWidth=.9;x.strokeStyle=INK;x.fillStyle=o.shield;x.beginPath();x.arc(14.5,12.2,3.5,0,7);x.fill();x.stroke()});
+const SK='#e0a77c',DK='#8f5b3a';
+const SP={R:foot({body:'#d9d3c4',skin:SK,helm:'#d7a53a',crest:'#8d1220',shield:'#c22433',boss:'#f3cf5b',form:'box'}),
+G:foot({body:'#8fb3ee',skin:'#efc09a',helm:'#9a9a94',hair:'#d9862c',shield:'#3f74d6',boss:'#fff',form:'oval'}),
+I:foot({body:'#fbf8ee',skin:SK,helm:'#6b4a2c',shield:'#5b93ea',boss:'#1d3f8f',form:'oval'}),
+A:foot({body:'#e8e2d2',skin:DK,helm:'#c9973a',crest:'#fff',shield:'#16306f',boss:'#f3cf5b',form:'round'}),
+r:horse({horse:'#7a4325',leg:'#4a2512',body:'#c22433',skin:SK,helm:'#d7a53a',shield:'#c22433'}),
+h:horse({horse:'#4b3a33',leg:'#251a12',body:'#3f74d6',skin:SK,helm:'#c9c6bb',shield:'#16306f'}),
+n:horse({horse:'#efe6d2',leg:'#a8977a',body:'#fbf8ee',skin:DK,shield:'#3f74d6'})};
+const lie=(a,b)=>spr(20,12,x=>{el(x,10,8,8,2.6,'rgba(70,30,10,.3)');ln(x,a,3.4,[6,7],[12,7.6]);el(x,3.9,6.6,1.9,1.9,'#c98f68');x.fillStyle=b;x.beginPath();x.ellipse(14,6,3.6,2.3,.3,0,7);x.fill()});
+const LR=lie('#c9c2b0','#9c2230'),LC=lie('#dcd8ca','#33589f');
+
+/* ---- Terreno ---- */
+const bg=spr(400,320,x=>{x.scale(.4,.4);x.fillStyle='#e6c25f';x.fillRect(0,0,W,H);
+ const field=(p,f,s)=>{x.save();x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fillStyle=f;x.fill();x.clip();for(let i=-800;i<1800;i+=11)ln(x,s,2,[i,-20],[i+260,820]);x.restore()};
+ field([[330,-10],[640,-10],[600,95],[300,60]],'#d9b04c','#cfa440');field([[700,-10],[1010,-10],[1010,170],[760,110]],'#edd07a','#e4c468');field([[620,720],[1010,660],[1010,810],[590,810]],'#d9b04c','#cfa440');field([[230,740],[560,725],[540,810],[210,810]],'#edd07a','#e4c468');field([[930,240],[1010,220],[1010,560],[950,590]],'#dcb655','#d2a947');
+ seed=99;for(let i=0;i<900;i++){const a=rnd()*W,b=rnd()*H;ln(x,rnd()<.5?'#cfa440':'#f0d684',1.3,[a,b],[a+1.5,b-5])}
+ const riv=[[70,-20],[95,110],[40,240],[82,380],[52,520],[104,640],[70,820]];const path=()=>{x.beginPath();x.moveTo(...riv[0]);for(let i=1;i<riv.length-1;i++)x.quadraticCurveTo(...riv[i],(riv[i][0]+riv[i+1][0])/2,(riv[i][1]+riv[i+1][1])/2);x.lineTo(70,820)};
+ [['#b89a45',84],['#2c7f8e',64],['#3f9dab',50]].forEach(q=>{path();x.strokeStyle=q[0];x.lineWidth=q[1];x.stroke()});
+ for(let i=0;i<46;i++){const y=i*18,a=66+Math.sin(i*.8)*14;ln(x,'#7cc4cb',2,[a-9,y],[a+7,y+1])}
+ for(let i=0;i<34;i++){const b=i*24+rnd()*12,s=rnd()<.5,a=s?14+rnd()*8:112+rnd()*14,r=8+rnd()*6;if(b<620&&b>300&&!s)continue;el(x,a+4,b+5,r,r*.7,'rgba(60,35,10,.3)');el(x,a,b-3,r,r,'#5d7a35');el(x,a-r*.3,b-3-r*.35,r*.5,r*.45,'#86a24b')}
+ /* colina y pueblo de Cannas */
+ el(x,455,765,92,40,'#c79a3c');el(x,448,755,76,29,'#dab254');[[415,749],[442,737],[468,751],[440,759],[488,743]].forEach(q=>{x.fillStyle='#f6ecd2';x.fillRect(q[0],q[1],17,10);x.fillStyle='#b4553a';x.beginPath();x.moveTo(q[0]-2,q[1]);x.lineTo(q[0]+8.5,q[1]-8);x.lineTo(q[0]+19,q[1]);x.fill()})});
+
+/* ---- Dibujo ---- */
+let view=[500,400],T=0,on=false,rate=1,choice=-1,sz=[1,1],near=null,cam={x:510,y:400,z:1},clock=0;
+const LB=[['Paulo',0,T=>[kf([[0,190],[12,190],[18,440]],T),T<12?kf([[0,305],[8,370]],T):mix(370,yC(-.3,T)-50,sm((T-12)/6))],T=>T<46,1],['Legiones',0,T=>{const p=rome(0,-1,T);return[p[0],p[1]-22]},T=>T<30,1],['Varrón',0,T=>[830,kf([[0,290],[9,362]],T)],T=>T<30,1],
+['Asdrúbal',1,T=>{const k=sm((T-31)/6),e=rome(0,-g(T),T);return[mix(kf([[0,185],[16,185],[21,300],[28,700],[34,560]],T),MX,k),mix(kf([[0,515],[8,536],[13,490],[18,200],[23,110],[29,130],[34,120]],T),e[1]-58,k)]},T=>T<OUT,0],['Númidas',1,T=>[835,kf([[0,515],[9,540],[27,520]],T)],T=>T<28,0],
+['Africanos',1,T=>[218,kf([[0,731],[10,696]],T)],T=>T<27,0],['Africanos',1,T=>[800,kf([[0,731],[10,696]],T)],T=>T<27,0],['Galos e hispanos',1,T=>[MX,yC(0,T)+84],T=>T<33,0]];
+const tag=(t,x,y,f,fs,r,hi)=>{c.setTransform(1,0,0,1,0,0);c.font=`700 ${fs}px "Alegreya Sans",sans-serif`;c.textAlign='center';c.textBaseline='middle';const tw=c.measureText(t).width+14*r,th=fs+7*r;c.beginPath();c.roundRect(x-tw/2,y-th/2,tw,th,4*r);if(hi){c.strokeStyle='#fffdf6';c.lineWidth=7*r;c.stroke()}c.fillStyle=f;c.fill();c.fillStyle='#fff';c.fillText(t,x,y+r)};
+const draw=()=>{const [w,h]=sz,base=Math.max(w/W,h/H),k=base*cam.z,hw=w/2/k,hh=h/2/k,X=cl(cam.x,hw,W-hw),Y=cl(cam.y,hh,H-hh);view=[X,Y];const r=devicePixelRatio||1;if(ST[st].m)return drawMed(k,w,h,X,Y,st,r);
+ c.setTransform(k,0,0,k,w/2-X*k,h/2-Y*k);c.drawImage(bg,0,0,W,H);
+ const live=[];for(const m of M){if(T>=m.die){const s=T-m.die,q=m.grave;c.globalAlpha=cl(s*3);c.drawImage('Rr'.includes(m.k)?LR:LC,q[0]-10,q[1]-7,20,12);c.globalAlpha=1}else{const p=pos(m,T),o=pos(m,T-.2);live.push([p[0],p[1],m,p[0]-o[0],p[1]-o[1]])}}
+ live.sort((a,b)=>a[1]-b[1]);
+ for(const [x,y,m,dx,dy] of live){const v=Math.hypot(dx,dy),mv=cl(v*1.6),hot=T<OUT&&m.hot(T);let lx=0,ly=-Math.abs(Math.sin(clock*9+m.p))*2.2*mv;
+  let d=m.dir(T)||(m.cav&&Math.abs(dx)>.12?Math.sign(dx):('Rr'.includes(m.k)?1:-1));if(hot){const s=Math.max(0,Math.sin(clock*7+m.p*3));lx=m.dir(T)*s*4;ly+=m.dir(T)?0:('R'===m.k||m.k==='h'?1:-1)*s*4}
+  const S=SP[m.k],a=m.cav?30:20,b=m.cav?28:24;c.save();c.translate(x+lx,y+ly);if(d<0)c.scale(-1,1);if(hot)c.rotate(Math.sin(clock*7+m.p*3)*.13);c.drawImage(S,-a/2,-b+4,a,b);c.restore()}
+ /* polvo en el choque */
+ if(T>9&&T<58)for(let i=0;i<34;i++){const u=i/16.5-1,q=T<A0?1:g(T),ph=(clock*.35+i*.37)%1;let p=i%2||T<33?[MX+u*200*q,yC(u,T)-12]:rome(Math.sign(u)*q,Math.abs(u)*2-1,T);if(T<18&&Math.abs(u)>(T-9)/9)continue;c.globalAlpha=.3*Math.sin(ph*Math.PI);el(c,p[0]+ph*10,p[1]-ph*16,9+ph*13,6+ph*8,'#f4dfa4')}
+ c.globalAlpha=1;
+ const dusk=sm((T-OUT)/12);if(dusk){c.fillStyle=`rgba(74,28,58,${.42*dusk})`;c.fillRect(0,0,W,H)}
+ const fs=(w<600*r?13:16)*r,hi=on?[]:ST[st].hi;
+ LB.forEach(l=>{if(!l[3](T))return;const p=l[2](T);tag(l[0],(p[0]-X)*k+w/2,(p[1]-Y)*k+h/2,l[1]?'#1d3f8f':'#b01e2d',fs,r,hi.includes(l[0]))})};
+
+/* ---- Prólogo: mapa del Mediterráneo, costas simplificadas a partir de coordenadas ---- */
+const LL=a=>a.trim().split(' ').map(q=>{const [o,l]=q.split(',').map(Number);return[(o+6)*38.5,(47.6-l)*51]});
+const LAND=['-7,36.5 -6,36.2 -5.4,36.1 -4.4,36.7 -2.9,36.7 -2.1,36.8 -1.6,37.4 -.7,37.6 -.5,38.3 .2,38.75 -.3,39.4 0,40 .8,40.75 1.2,41.1 2.2,41.35 3.2,41.9 3.15,42.4 3,43 3.9,43.5 4.8,43.35 5.3,43.25 6.2,43.05 7.3,43.7 8.2,44 8.9,44.4 9.8,44.05 10.3,43.5 10.55,42.95 11.1,42.4 12.2,41.75 13,41.25 13.7,41.25 14.3,40.8 14.9,40.6 15.3,40.05 15.8,39.95 16.1,39 15.85,38.65 15.65,38 16.1,37.95 16.6,38.4 17.1,38.95 17.1,39.4 16.55,39.7 16.9,40.4 17.3,40.4 18,39.95 18.4,39.8 18.5,40.15 17.95,40.65 16.9,41.15 16,41.45 15.95,41.65 16.2,41.8 15.9,41.95 15.1,41.95 14.2,42.5 13.6,43.5 12.6,44 12.3,44.6 12.5,45 12.3,45.4 13.1,45.65 13.75,45.65 13.5,45.1 13.9,44.8 14.4,45.3 15,44.5 15.9,43.7 17,43 18.5,42.4 19.4,41.9 19.4,40.9 20,39.7 22,38.5 22,49 -7,49',
+'12.45,37.9 13.3,38.2 14.3,38.03 15.6,38.25 15.1,37.4 15.2,36.7 14.4,36.8 13.4,37.25 12.6,37.55','8.2,40.9 9.2,41.25 9.8,40.5 9.6,39.2 8.9,38.9 8.4,39.1 8.4,40','9.4,43 9.55,42.1 9.2,41.4 8.65,41.8 8.6,42.4','2.4,39.6 3.1,39.95 3.4,39.6 3,39.3','-7,35.7 -5.3,35.8 -4,35.2 -2.9,35.2 -1,35.75 0,36 2,36.6 3.5,36.9 5,36.8 6.5,37.05 8,36.9 9.8,37.3 10.3,36.85 11,37 10.6,36.4 10.5,35.7 11,35.2 10.6,34.6 10,34.2 10,30 -7,30'].map(LL);
+const HILL=LL('-.5,42.8 .4,42.7 1.3,42.6 2.1,42.5 6.4,44.4 6.8,45 6.9,45.7 7.7,46 8.6,46.3 9.6,46.4 10.6,46.6 11.6,46.7 12.6,46.6 9.4,44.6 10.4,44.2 11.3,43.95 12.9,43.1 13.3,42.5 13.8,41.95 14.6,41.5 15.4,40.8 16.1,40.2');
+const ROUTE=(()=>{const a=LL('-1,37.75 -.4,39.7 .4,40.9 2.75,42.5 4.6,44 6,45 7.1,45.15 7.7,45.07 9.6,45 11,44.3 12.05,43.2 13.7,42.75 14.8,41.75 16.1,41.25'),o=[];for(let i=0;i<a.length-1;i++)for(let k=0;k<14;k++){const g=n=>a[Math.max(0,Math.min(a.length-1,n))],t=k/14,[A,B,C,E]=[g(i-1),g(i),g(i+1),g(i+2)];o.push([0,1].map(q=>.5*(2*B[q]+(C[q]-A[q])*t+(2*A[q]-5*B[q]+4*C[q]-E[q])*t*t+(3*B[q]-A[q]-3*C[q]+E[q])*t*t*t)))}return o})();
+const trace=(x,a)=>{x.beginPath();a.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath()};
+const med=spr(400,320,x=>{x.scale(.4,.4);x.fillStyle='#3f9dab';x.fillRect(0,0,W,H);
+ [[34,'#57abb6'],[16,'#7cc4cb']].forEach(q=>LAND.forEach(a=>{trace(x,a);x.strokeStyle=q[1];x.lineWidth=q[0];x.stroke()}));
+ LAND.forEach(a=>{trace(x,a);x.fillStyle='#e6c25f';x.fill();x.strokeStyle=INK;x.lineWidth=2;x.stroke()});
+ HILL.forEach(([a,b])=>{x.beginPath();x.moveTo(a-15,b+9);x.lineTo(a,b-14);x.lineTo(a+15,b+9);x.fillStyle='#b98d35';x.fill();x.beginPath();x.moveTo(a,b-14);x.lineTo(a+15,b+9);x.lineTo(a+2,b+9);x.fillStyle='#96702a';x.fill();x.beginPath();x.moveTo(a-5,b-6);x.lineTo(a,b-14);x.lineTo(a+5,b-6);x.fillStyle='#fffdf6';x.fill()})});
+const SITES=[[0,'Cartagena',1,-1,37.6,1,24],[0,'Cartago',1,10.3,36.85,-1,26],[0,'Roma',0,12.5,41.9,-1,0,-46],[0,'Alpes',2,4.9,45.5,0,0],[1,'Trebia, 218 a. C.',3,9.6,45,0,-26],[1,'Trasimeno, 217 a. C.',3,12.05,43.2,0,-28,60],[2,'Cannas, 216 a. C.',3,16.1,41.25,0,30]];
+let prog=0;const GOAL=[7/13,10/13,1];
+const drawMed=(k,w,h,X,Y,n,r)=>{c.setTransform(k,0,0,k,w/2-X*k,h/2-Y*k);c.drawImage(med,0,0,W,H);
+ const e=Math.max(2,Math.round(prog*ROUTE.length)),a=ROUTE.slice(0,e);[['#fffdf6',10],['#1d3f8f',6]].forEach(q=>ln(c,q[0],q[1],...a));const z=a[a.length-1];el(c,z[0],z[1],9,9,'#1d3f8f');
+ if(n===2&&prog>.9){const A=LL('12.5,41.9')[0],B=LL('15.5,41.35')[0];ln(c,'#fffdf6',10,A,B);ln(c,'#b01e2d',6,A,B);c.beginPath();c.moveTo(B[0]+16,B[1]+3);c.lineTo(B[0]-5,B[1]-10);c.lineTo(B[0]-6,B[1]+12);c.fillStyle='#b01e2d';c.fill()}
+ const fs=(w<600*r?13:16)*r;SITES.forEach(q=>{if(q[0]>n||(q[2]===3&&prog<[0,.6,.98][q[0]]-(q[1][2]==='e'?.02:0)))return;const P=LL(q[3]+','+q[4])[0];c.setTransform(k,0,0,k,w/2-X*k,h/2-Y*k);
+  if(q[2]===3){ln(c,'#fffdf6',9,[P[0]-10,P[1]-10],[P[0]+10,P[1]+10]);ln(c,'#fffdf6',9,[P[0]+10,P[1]-10],[P[0]-10,P[1]+10]);ln(c,INK,4.5,[P[0]-10,P[1]-10],[P[0]+10,P[1]+10]);ln(c,INK,4.5,[P[0]+10,P[1]-10],[P[0]-10,P[1]+10])}else if(q[2]<2){el(c,P[0],P[1],10,10,'#fffdf6');el(c,P[0],P[1],6.5,6.5,q[2]?'#1d3f8f':'#b01e2d')}
+  tag(q[1],(P[0]+(q[7]||0)-X)*k+w/2,(P[1]+q[6]-Y)*k+h/2,q[2]===0?'#b01e2d':q[2]===1?'#1d3f8f':INK,fs,r)})};
+
+/* ---- Relato: con la batalla quieta se lee; en movimiento solo se mira ---- */
+const ST=[
+{n:'Por qué',m:1,b:'Seguir',h:'La guerra llega por los Alpes',x:'Roma y Cartago se disputan el Mediterráneo occidental. En el 218 a. C., Aníbal sale de Hispania y hace lo que nadie espera: cruza los Alpes con su ejército para pelear en la propia Italia. Quiere que los aliados de Roma la abandonen.'},
+{n:'',m:1,b:'Seguir',h:'Roma pierde dos veces',x:'Aníbal destroza un ejército romano en el Trebia y embosca a otro en el lago Trasimeno. Roma prueba entonces a seguirlo de lejos sin dar batalla. Así gana tiempo, pero mientras tanto él arrasa los campos y la gente se harta.'},
+{n:'',m:1,b:'Ver el campo de batalla',h:'Esta vez, con todo',x:'En el 216 a. C., Roma reúne ocho legiones, algo que nunca había hecho, al mando de dos cónsules: Paulo y Varrón. Aníbal toma el almacén de grano de Cannas y los obliga a ir a por él.'},
+{n:'Despliegue',t:0,h:'Dos ejércitos, dos ideas',x:'Roma pone unos 70.000 infantes en un bloque muy profundo, para aplastar el centro por peso. Aníbal tiene 40.000. Adelanta a galos e hispanos en media luna y deja atrás, a los lados, a sus mejores hombres: los africanos.',hi:['Legiones','Galos e hispanos','Africanos']},
+{n:'Caballería',t:7,h:'El choque junto al río',x:'Fíjate en la izquierda. Asdrúbal lanza la caballería pesada contra los jinetes de Paulo. Atrapados entre el río y su propia infantería, no podrán maniobrar. Paulo sobrevivirá al choque y se irá a luchar al centro.',hi:['Asdrúbal','Paulo']},
+{n:'El centro',t:15,h:'Roma empuja',x:'Ahora mira el centro. Las legiones hacen retroceder a galos e hispanos, y la media luna empieza a hundirse. Desde las filas romanas, parece que la batalla está ganada.',hi:['Legiones','Galos e hispanos']},
+{n:'La trampa',t:ASK,ask:1,h:'Los africanos giran',x:'El centro se dobla, pero no se rompe. Los romanos se meten en el hueco y los africanos, a los dos lados, giran hacia dentro.',hi:['Africanos']},
+{n:'El cierre',t:34,h:'La puerta de atrás',x:'Asdrúbal ha rodeado todo el campo, y los jinetes de Varrón han huido al verlo llegar. Deja la persecución a los númidas y carga contra la espalda de las legiones. No queda salida.',hi:['Asdrúbal']},
+{n:'El cerco',t:44,h:'Sin espacio para luchar',x:'Los romanos están tan apretados que solo pelean los de fuera. Los demás esperan su turno, sin sitio para moverse ni por dónde salir.',hi:[]}];
+const OP=[['Mandar a los africanos a reforzar el centro','Es lo que haría casi cualquiera, pero gasta la reserva donde Roma es más fuerte y deja libres los costados. Aníbal los dejó quietos y siguió cediendo terreno. Mira qué hacen ahora los africanos.'],['Dejar que el centro ceda y mantener quietos a los africanos','Es lo que hizo él. Se quedó en el centro, con sus hombres, para que retrocedieran sin quebrarse. Cada paso romano los mete más en la trampa. Mira qué hacen ahora los africanos.'],['Retirarse antes de que se rompa la línea','Retirar una línea que ya está luchando suele acabar en desbandada, y su caballería iba ganando. Aníbal aguantó y siguió cediendo terreno. Mira qué hacen ahora los africanos.']];
+let st=0,ask=false,flow=false,shown='';
+$('ph').innerHTML=ST.map((p,i)=>p.n?`<button id="p${i}" aria-label="${p.n}">${p.n}</button>`:'').join('');
+const at=()=>T-ST[st].t<.05;
+const ui=()=>{const S=ST[st],end=T>=END;$('t').value=T;$('play').textContent=on?'Pausa':end?'Repetir':S.m?'Seguir':at()?'Ver':'Seguir';$('play').disabled=ask;$('play').style.opacity=ask?.4:1;
+ const key=[st,on,ask,choice,end,S.m||at()].join();if(key===shown)return;shown=key;
+ ST.forEach((p,j)=>p.n&&$('p'+j).setAttribute('aria-current',j===(S.m?0:st)));$('side').classList.toggle('run',on);
+ $('tt').textContent=ask?'Eres Aníbal. El centro se hunde. ¿Qué haces?':end?'Cae el ejército romano':S.ask&&choice>=0&&at()?(choice===1?'Has pensado como Aníbal':'Aníbal hizo otra cosa'):S.h;
+ $('tx').textContent=ask?'':end?'Unos 19.000 romanos logran abrirse paso hacia sus campamentos y los pueblos cercanos. Los demás quedan aquí: decenas de miles de hombres, entre ellos el cónsul Paulo.':S.ask&&choice>=0&&at()?OP[choice][1]:S.x;
+ $('act').innerHTML=ask?OP.map((o,j)=>`<button id="o${j}">${o[0]}</button>`).join(''):`<button id="go">${on?'Pausa':end?'Ver otra vez':S.b||(at()?'Ver':'Seguir')}</button>`;
+ if(ask)OP.forEach((o,j)=>$('o'+j).onclick=()=>{choice=j;ask=false;wake();ui();$('go').focus({preventScroll:true})});else $('go').onclick=()=>$('play').onclick()};
+/* llega a la fase i y se detiene ahí */
+const goto=i=>{st=i;on=false;const S=ST[i];T=S.t||0;choice=-1;ask=!!S.ask;if(S.m){near=null;prog=i?GOAL[i-1]:0}wake();ui()};
+/* ---- Sonido, generado en el momento: tambor, griterío, metal y viento ---- */
+let A=null,snd=false,beat=0,hit=0;
+const makeA=()=>{const x=new (window.AudioContext||window.webkitAudioContext)(),b=x.createBuffer(1,x.sampleRate*3,x.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.94+(Math.random()*2-1)*.2;d[i]=l}
+ const out=x.createGain();out.gain.value=0;const lim=x.createDynamicsCompressor();out.connect(lim).connect(x.destination);
+ const lay=(f,q,rate)=>{const n=x.createBufferSource(),fl=x.createBiquadFilter(),g=x.createGain();n.buffer=b;n.loop=true;n.playbackRate.value=rate;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;g.gain.value=0;n.connect(fl).connect(g).connect(out);n.start();return g};
+ return{x,out,crowd:lay(620,.8,1),low:lay(150,.7,.6),wind:lay(380,2.2,.35)}};
+const drum=v=>{const {x,out}=A,o=x.createOscillator(),g=x.createGain(),t=x.currentTime;o.frequency.setValueAtTime(105,t);o.frequency.exponentialRampToValueAtTime(42,t+.22);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(out);o.start(t);o.stop(t+.5)};
+const clang=v=>{const {x,out}=A,t=x.currentTime,f=1500+Math.random()*2300;[1,1.53,2.31].forEach((m,i)=>{const o=x.createOscillator(),g=x.createGain();o.type='triangle';o.frequency.value=f*m;g.gain.setValueAtTime(v/(i+1),t);g.gain.exponentialRampToValueAtTime(.0005,t+.07+Math.random()*.16);o.connect(g).connect(out);o.start(t);o.stop(t+.3)})};
+const FORCE=[[0,.05],[7,.22],[10,.65],[23,.75],[35,.9],[50,1],[57,.75],[62,.12],[70,0]];
+const sound=()=>{if(!A)return;const t=A.x.currentTime,set=(g,v)=>g.gain.setTargetAtTime(v,t,.25),go=snd&&on;A.out.gain.setTargetAtTime(go?.8:0,t,.12);if(!go)return;
+ const f=kf(FORCE,T);set(A.crowd,f*1.5*(1+.3*Math.sin(clock*1.7)));set(A.low,.25+f*1.4);set(A.wind,1.4*sm((T-OUT)/8));
+ if(clock>beat){if(T<11){drum(.75);beat=clock+.62}else if(T<OUT){drum(.3+f*.3);beat=clock+.95}else{drum(.5);beat=clock+2.6}}
+ if(clock>hit){if(f>.3)clang(.03+f*.05*Math.random());hit=clock+(.03+Math.random()*.22)/Math.max(.2,f)}};
+let raf=0,last=0;
+const tick=n=>{raf=0;const dt=cl((n-last)/1000,0,.05);last=n;clock+=dt;let mv=0;
+ if(ST[st].m){const G=GOAL[st];if(prog<G){prog=still.matches?G:Math.min(G,prog+dt*.2);mv=1}}
+ else if(on){T=Math.min(END,T+dt*rate*.8);const N=ST[st+1];if(N&&T>=N.t){if(flow)st++;else goto(st+1)}if(T>=END)on=false}
+ const g0=near||(ST[st].m?{x:510,y:400,z:1}:{x:510,y:kf([[46,400],[55,510],[60,510],[71,400]],T),z:kf([[46,1],[55,1.75],[60,1.75],[71,1]],T)});['x','y','z'].forEach(k=>{const d=g0[k]-cam[k];cam[k]+=d*Math.min(1,dt*6);mv+=Math.abs(d)*(k==='z'?100:1)});
+ draw();ui();sound();if(on||mv>.5)kick()};
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+const wake=()=>{if(!raf)last=performance.now();kick()};
+$('play').onclick=()=>{if(ask)return;if(ST[st].m)return goto(st+1);if(T>=END)return goto(3);on=!on;sound();wake();ui()};
+$('t').oninput=e=>{T=+e.target.value;on=ask=false;choice=-1;st=ST.findLastIndex(p=>!p.m&&T>=p.t);wake();ui()};
+$('rate').onclick=()=>{rate=rate===1?2:rate===2?.5:1;$('rate').textContent=rate===.5?'½×':rate+'×';$('rate').setAttribute('aria-label','Velocidad '+rate)};
+$('snd').onchange=e=>{snd=e.target.checked;if(snd){try{A=A||makeA();A.x.resume()}catch(_){A=null}}sound()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on){on=false;sound();ui()}});
+$('flow').onchange=e=>{flow=e.target.checked};
+ST.forEach((p,i)=>{if(p.n)$('p'+i).onclick=()=>goto(i)});
+cv.onclick=e=>{if(ST[st].m)return;if(near)near=null;else{const b=cv.getBoundingClientRect(),k=Math.max(b.width/W,b.height/H);near={x:view[0]+(e.clientX-b.left-b.width/2)/k,y:view[1]+(e.clientY-b.top-b.height/2)/k,z:2.4}}$('map').classList.toggle('near',!!near);wake()};
+$('loss').innerHTML=[['Muertos según Tito Livio',48200,8000,'unos 48.000','unos 8.000'],['Muertos según Polibio',70000,5700,'unos 70.000','unos 5.700']].map(l=>`<div><h3>${l[0]}</h3><small>Roma</small><div style="--c:var(--rome);width:${l[1]/700}%">${l[3]}</div><small>Cartago</small><p><i style="width:${l[2]/700}%"></i>${l[4]}</p></div>`).join('');
+const ro=new ResizeObserver(()=>{const b=$('map').getBoundingClientRect(),r=devicePixelRatio||1;sz=[cv.width=Math.round(b.width*r),cv.height=Math.round(b.height*r)];draw()});ro.observe($('map'));
+document.fonts?.ready.then(()=>draw());
+goto(0);
+}
+</script>
+</body>
+</html>
