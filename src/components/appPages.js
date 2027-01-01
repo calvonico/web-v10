@@ -66,7 +66,7 @@ function Shell({ app, lang, setLang, title, children }) {
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
-          Home
+          {lang === "es" ? "Inicio" : "Home"}
         </Link>
         <div className="cuadro-bio dark:bg-slate-950">
           <div className="px-6 py-6 sm:py-12 lg:px-8">

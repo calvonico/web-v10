@@ -5,18 +5,18 @@ import { Privacy, Support } from "../components/appPages";
 // name is provisional: the address uses the app's fixed identifier, so only
 // `name` has to change. The app is in Spanish only, and so are the pages.
 
-const app = { name: "Ya toca", icon, home: () => "/diasdesde", privacy: "/diasdesde/privacy" };
+const app = { name: "Ya Toca", icon, home: () => "/diasdesde", privacy: "/diasdesde/privacy" };
 
 const support = {
   title: "Soporte",
-  intro: "¿Algo no funciona, tienes una idea o una pregunta? Escríbeme y te respondo personalmente.",
-  write: "Escribir a soporte",
-  tip: `Si es un problema, cuéntame qué modelo de iPhone usas, la versión de iOS y la de ${app.name} (está al final de Ajustes, dentro de la app).`,
+  intro: "¿Algo no funciona? ¿Tienes una duda o una idea? Escríbeme y te respondo yo.",
+  write: "Escribir un correo",
+  tip: `Si algo falla, dime qué modelo de iPhone usas, la versión de iOS y la de ${app.name} (está al final de Ajustes, dentro de la app).`,
   faqTitle: "Preguntas frecuentes",
   faq: [
     {
       q: "No me llegan los avisos",
-      a: `Revisa que estén permitidos en Ajustes › Notificaciones › ${app.name}, que la tarjeta tenga el aviso activado y que un modo de concentración no los esté silenciando.`,
+      a: `Revisa que estén permitidos en Ajustes › Notificaciones › ${app.name}, que la tarjeta tenga «Avisos» activado y que no los silencie un modo de concentración.`,
     },
     {
       q: "¿Dónde se guardan mis datos?",
@@ -25,6 +25,14 @@ const support = {
     {
       q: "Cambié de iPhone, ¿cómo recupero todo?",
       a: "Instala la app en el nuevo con la misma cuenta de iCloud. Tus tarjetas vuelven solas, aunque pueden tardar un momento. Las de Salud no se copian: tendrás que añadirlas otra vez.",
+    },
+    {
+      q: "¿Cómo cancelo la suscripción?",
+      a: "En Ajustes, dentro de la app, pulsa «Gestionar». Puedes seguir usándola sin límite hasta que termine el año que pagaste.",
+    },
+    {
+      q: "Ya pagué, pero la app me sigue limitando a 3 tarjetas",
+      a: "En Ajustes, dentro de la app, pulsa «Quitar el límite» y después «Restaurar compra». Usa la misma cuenta de Apple con la que pagaste.",
     },
     {
       q: "¿Cada cuánto debo hacerme una prueba o tomar un medicamento?",

@@ -40,7 +40,7 @@ const apps = [
     icon: pitstopIcon,
   },
   { name: "Horea", icon: horeaIcon },
-  { name: "Ya toca", icon: yaTocaIcon },
+  { name: "Ya Toca", icon: yaTocaIcon },
 ];
 
 function BuildingPill() {
