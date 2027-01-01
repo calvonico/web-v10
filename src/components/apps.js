@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import baloraIcon from "../img/apps/balora.png";
 import pitstopIcon from "../img/apps/pitstop.png";
 import horeaIcon from "../img/apps/horea.png";
+import yaTocaIcon from "../img/apps/yatoca.png";
 
 function BoltIcon(props) {
   return (
@@ -39,6 +40,7 @@ const apps = [
     icon: pitstopIcon,
   },
   { name: "Horea", icon: horeaIcon },
+  { name: "Ya toca", icon: yaTocaIcon },
 ];
 
 function BuildingPill() {
