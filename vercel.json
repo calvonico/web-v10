@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/diasdesde/:path*", "destination": "/ya-toca/:path*", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/notes", "destination": "https://nico-notion-blog.vercel.app/notes" },
     { "source": "/notes/:path*", "destination": "https://nico-notion-blog.vercel.app/notes/:path*" },

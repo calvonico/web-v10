@@ -1,6 +1,6 @@
-// Writes the landing page of the "days since" app to dist/diasdesde. Runs after
+// Writes the landing page of the "days since" app to dist/ya-toca. Runs after
 // `parcel build`; Vercel serves it before falling back to the React app, which
-// keeps /diasdesde/support and /privacy (src/pages/diasdesde.js).
+// keeps /ya-toca/support and /privacy (src/pages/diasdesde.js).
 // The name is provisional: it only has to change here and in that file.
 
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -13,8 +13,8 @@ const name = "Ya Toca";
 const appStore = null; // The App Store address, once the app is published.
 
 const here = dirname(fileURLToPath(import.meta.url));
-const out = join(here, "..", "dist", "diasdesde");
-const url = "https://nicocalvo.com/diasdesde";
+const out = join(here, "..", "dist", "ya-toca");
+const url = "https://nicocalvo.com/ya-toca";
 const read = (f) => readFileSync(join(here, f), "utf8");
 const plain = (f) => read(f).replace(/^export /gm, "");
 
@@ -66,8 +66,8 @@ const html = `<!doctype html>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fec303">
-<link rel="icon" href="/diasdesde/icon.png">
-<link rel="apple-touch-icon" href="/diasdesde/icon.png">
+<link rel="icon" href="/ya-toca/icon.png">
+<link rel="apple-touch-icon" href="/ya-toca/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
@@ -76,13 +76,13 @@ ${read("style.css")}</style>
 </head>
 <body>
 <header class="hero">
-  <div class="in"><a class="brand" href="/diasdesde">${name}</a></div>
+  <div class="in"><a class="brand" href="/ya-toca">${name}</a></div>
   <div class="in words">
     <h1>¿Hace cuánto que no cambias las sábanas?</h1>
     <p class="lead">${name} lleva la cuenta por ti: cuánto hace de la última vez y cuánto falta para la próxima.</p>
     <p class="soon">${appStore ? `<a href="${appStore}">Descargar en la App Store</a>` : "Pronto en la App Store para iPhone"}</p>
   </div>
-  <img class="peek" src="/diasdesde/cat.webp" width="1024" height="640" alt="Un gato negro que te mira con cara de llevar tiempo esperando" fetchpriority="high">
+  <img class="peek" src="/ya-toca/cat.webp" width="1024" height="640" alt="Un gato negro que te mira con cara de llevar tiempo esperando" fetchpriority="high">
 </header>
 <main>
 <p class="hint">Baja despacio, que pasan los días</p>
@@ -97,8 +97,8 @@ ${bands.map(band).join("\n")}
 </div></section>
 </main>
 <footer class="in">
-  <a href="/diasdesde/support">Soporte</a>
-  <a href="/diasdesde/privacy">Privacidad</a>
+  <a href="/ya-toca/support">Soporte</a>
+  <a href="/ya-toca/privacy">Privacidad</a>
   <span>Hecha por <a href="/">Nico Calvo</a></span>
 </footer>
 <script type="module">
