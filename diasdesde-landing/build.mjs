@@ -93,7 +93,7 @@ ${bands.map(band).join("\n")}
 </section>
 <section class="own"><div class="in">
   <h2>Lo que apuntas es tuyo</h2>
-  <p>Sin registro, sin anuncios y sin rastreo. Se guarda en tu iPhone, con una copia en tu iCloud. Las tarjetas de salud, como las pastillas o el dentista, no se copian a iCloud.</p>
+  <p>Sin registro, sin anuncios y sin rastreo. Se guarda en tu iPhone y nadie más lo ve.</p>
 </div></section>
 </main>
 <footer class="in">

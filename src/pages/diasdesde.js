@@ -20,11 +20,7 @@ const support = {
     },
     {
       q: "¿Dónde se guardan mis datos?",
-      a: `En tu iPhone. Si tienes la sesión iniciada en iCloud, también hay una copia en tu cuenta, menos lo de Salud, que se queda solo en el iPhone. ${app.name} no tiene servidores ni cuentas propias.`,
-    },
-    {
-      q: "Cambié de iPhone, ¿cómo recupero todo?",
-      a: "Instala la app en el nuevo con la misma cuenta de iCloud. Tus tarjetas vuelven solas, aunque pueden tardar un momento. Las de Salud no se copian: tendrás que añadirlas otra vez.",
+      a: `En tu iPhone. ${app.name} no tiene servidores ni cuentas propias.`,
     },
     {
       q: "¿Cómo cancelo la suscripción?",
@@ -40,7 +36,7 @@ const support = {
     },
     {
       q: "¿Cómo borro mis datos?",
-      a: "Abre cada tarjeta y pulsa «Quitar»: se borra del iPhone y de la copia en iCloud. Si solo desinstalas la app, la copia se queda en tu cuenta por si vuelves.",
+      a: "Abre cada tarjeta y pulsa «Quitar»: se borra del iPhone. Si desinstalas la app, se borran todas.",
     },
   ],
   privacyLink: "Política de privacidad",
@@ -60,15 +56,14 @@ const privacy = {
     {
       heading: "Salud",
       paragraphs: [
-        "Las tarjetas de Salud, como pastillas, tratamientos, vacunas o pruebas médicas, se guardan en tu iPhone y la app no las copia a iCloud. Tampoco lee ni escribe en la app Salud de Apple.",
+        "Las tarjetas de Salud, como pastillas, tratamientos, vacunas o pruebas médicas, se guardan en tu iPhone, como las demás. La app no lee ni escribe en la app Salud de Apple.",
         "Puedes ocultar el nombre de una tarjeta para que no aparezca en los avisos ni en el widget.",
       ],
     },
     {
-      heading: "Copia en iCloud",
+      heading: "Copias de seguridad",
       paragraphs: [
-        "Si tienes la sesión iniciada en iCloud, las demás tarjetas se copian en el espacio privado de la app dentro de tu cuenta. Sirve para recuperarlas si cambias de iPhone. Yo no tengo acceso, y ese almacenamiento se rige por la política de privacidad de Apple.",
-        "Aparte, si haces copias de seguridad de todo el iPhone, esas copias las gestiona Apple y pueden incluir los datos de la app, también los de Salud.",
+        "La app no hace copias por su cuenta. Si haces copias de seguridad de todo el iPhone, las gestiona Apple y pueden incluir tus tarjetas, también las de Salud. Yo no tengo acceso a ellas.",
       ],
     },
     {
@@ -94,7 +89,7 @@ const privacy = {
     {
       heading: "Borrar tus datos",
       paragraphs: [
-        "Abre una tarjeta y pulsa «Quitar»: se borra del iPhone y de la copia en iCloud. Si desinstalas la app, se borra todo lo del iPhone, pero la copia en iCloud se queda en tu cuenta. Para borrarla también, quita las tarjetas antes de desinstalar.",
+        "Abre una tarjeta y pulsa «Quitar»: se borra del iPhone. Si desinstalas la app, se borran todas. Si tienes copias de seguridad del iPhone, pueden seguir ahí hasta que las borres.",
       ],
     },
     {
