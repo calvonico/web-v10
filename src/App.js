@@ -53,7 +53,8 @@ export default function App() {
               <Route path="/podcast" element={<Podcast />} />
               <Route path="/pitstop/privacy" element={<Pitstop page="privacy" />} />
               <Route path="/pitstop/support" element={<Pitstop page="support" />} />
-              <Route path="/diasdesde/support" element={<DiasDesde />} />
+              <Route path="/diasdesde/support" element={<DiasDesde page="support" />} />
+              <Route path="/diasdesde/privacy" element={<DiasDesde page="privacy" />} />
             </Routes>
           </AnimatePresence>
         </Suspense>

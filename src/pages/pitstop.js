@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CONTACT, Shell, Support, initialLang, mailto } from "../components/appPages";
+import { Privacy, Support, initialLang } from "../components/appPages";
 import pitstopIcon from "../img/apps/pitstop.png";
 
 // Privacy policy and support pages for the Pitstop iOS app, linked from the
@@ -216,42 +216,8 @@ const support = {
   },
 };
 
-const mail = (
-  <a
-    href={mailto(app)}
-    className="font-medium text-teal-700 hover:text-teal-600 dark:text-teal-300 dark:hover:text-teal-200"
-  >
-    {CONTACT}
-  </a>
-);
-
-function Privacy({ lang, setLang }) {
-  const c = privacy[lang];
-  return (
-    <Shell app={app} lang={lang} setLang={setLang} title={c.title}>
-      <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-zinc-300">{c.intro}</p>
-      {c.sections.map((s) => (
-        <section key={s.heading} className="mt-10">
-          <h2 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">{s.heading}</h2>
-          {s.paragraphs.map((p) => (
-            <p key={p} className="mt-3">
-              {p}
-            </p>
-          ))}
-        </section>
-      ))}
-      <p className="mt-12">
-        {c.contact} {mail}.
-      </p>
-      <p className="mt-2 text-sm text-gray-500 dark:text-zinc-400">
-        {c.updated}: {UPDATED[lang]}
-      </p>
-    </Shell>
-  );
-}
-
 export default function PitstopPage({ page }) {
   const [params] = useSearchParams();
   const [lang, setLang] = useState(() => initialLang(params.get("lang")));
-  return page === "support" ? <Support app={app} copy={support[lang]} lang={lang} setLang={setLang} /> : <Privacy lang={lang} setLang={setLang} />;
+  return page === "support" ? <Support app={app} copy={support[lang]} lang={lang} setLang={setLang} /> : <Privacy app={app} copy={privacy[lang]} updated={UPDATED[lang]} lang={lang} setLang={setLang} />;
 }
