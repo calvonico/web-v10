@@ -26,6 +26,7 @@ const Balora = lazy(() => import("./pages/balora"));
 const Ingram = lazy(() => import("./pages/ingram"));
 const Podcast = lazy(() => import("./pages/Podcast"));
 const Pitstop = lazy(() => import("./pages/pitstop"));
+const DiasDesde = lazy(() => import("./pages/diasdesde"));
 const PitstopCaseStudy = lazy(() => import("./pages/pitstopCaseStudy"));
 
 export default function App() {
@@ -52,6 +53,7 @@ export default function App() {
               <Route path="/podcast" element={<Podcast />} />
               <Route path="/pitstop/privacy" element={<Pitstop page="privacy" />} />
               <Route path="/pitstop/support" element={<Pitstop page="support" />} />
+              <Route path="/diasdesde/support" element={<DiasDesde />} />
             </Routes>
           </AnimatePresence>
         </Suspense>
