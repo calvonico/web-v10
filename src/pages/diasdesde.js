@@ -5,7 +5,7 @@ import { Privacy, Support } from "../components/appPages";
 // name is provisional: the address uses the app's fixed identifier, so only
 // `name` has to change. The app is in Spanish only, and so are the pages.
 
-const app = { name: "Ya toca", icon, privacy: "/diasdesde/privacy" };
+const app = { name: "Ya toca", icon, home: () => "/diasdesde", privacy: "/diasdesde/privacy" };
 
 const support = {
   title: "Soporte",
